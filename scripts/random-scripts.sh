@@ -10,6 +10,9 @@ ssh -i ~/.ssh/mtckey ec2-user@$DEV_IP
 
 # user_data_log
 sudo cat /var/log/cloud-init-output.log
+sudo cat /var/log/cloud-init-output.log > /home/ec2-user/log.txt && cd home/ec2-user
+aws s3 cp /home/ec2-user/log.txt s3://krille-unikt-navn-hihi/log.txt
+aws s3 cp /home/ec2-user/log.txt s3://krille-unikt-navn-hihi/log_$(date +%Y%m%d_%H%M%S).txt
 
 sed -i '' '45d' /Users/kristianmeier/.ssh/known_hosts
 rm /Users/kristianmeier/.ssh/known_hosts

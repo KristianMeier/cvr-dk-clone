@@ -1,0 +1,102 @@
+#### AUTO SCALING GROUP RESOURCES ####
+
+## Note: maybe delete the EC2 instance resource and just use the launch template resource instead?
+## So it's just the autoscaling group that creates the instances.
+
+resource "aws_launch_template" "dev_node_lt" {
+  name_prefix   = "dev-node-lt-"
+  image_id      = data.aws_ami.server_ami.id
+  instance_type = "t3.micro"
+  key_name      = aws_key_pair.mtc_auth.key_name
+
+  vpc_security_group_ids = [aws_security_group.mtc_sg.id]
+
+  user_data = file("../scripts/user-data-cvr-ern.sh")
+
+  iam_instance_profile {
+    name = aws_iam_instance_profile.ec2_access_profile.name
+  }
+
+  block_device_mappings {
+    device_name = "/dev/sda1"
+    ebs {
+      volume_size = var.volume_size
+    }
+  }
+
+  tag_specifications {
+    resource_type = "instance"
+    tags = {
+      Name = "dev-node"
+    }
+  }
+}
+
+resource "aws_autoscaling_group" "dev_node_asg" {
+  launch_template {
+    id      = aws_launch_template.dev_node_lt.id
+    version = "$Latest"
+  }
+
+  desired_capacity    = 2
+  min_size            = 2
+  max_size            = 5
+  vpc_zone_identifier = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
+  target_group_arns   = [aws_lb_target_group.front_end.arn]
+  health_check_type   = "EC2"
+}
+
+# Scale Up Policy & Alarm
+resource "aws_autoscaling_policy" "dev_node_scale_up" {
+  name                   = "scale-up"
+  scaling_adjustment     = 1
+  adjustment_type        = "ChangeInCapacity"
+  cooldown               = 300
+  autoscaling_group_name = aws_autoscaling_group.dev_node_asg.name
+}
+
+resource "aws_cloudwatch_metric_alarm" "cpu_high" {
+  alarm_name          = "cpu-usage-high"
+  comparison_operator = "GreaterThanThreshold"
+  evaluation_periods  = "2"
+  metric_name         = "CPUUtilization"
+  namespace           = "AWS/EC2"
+  period              = "300"
+  statistic           = "Average"
+  threshold           = "70" # Adjust this as per your requirement
+  alarm_description   = "This metric triggers when CPU usage is above 70% for 10 minutes"
+
+  dimensions = {
+    AutoScalingGroupName = aws_autoscaling_group.dev_node_asg.name
+  }
+
+  alarm_actions = [aws_autoscaling_policy.dev_node_scale_up.arn]
+}
+
+# Scale Down Policy & Alarm
+resource "aws_autoscaling_policy" "dev_node_scale_down" {
+  name                   = "scale-down"
+  scaling_adjustment     = -1
+  adjustment_type        = "ChangeInCapacity"
+  cooldown               = 300
+  autoscaling_group_name = aws_autoscaling_group.dev_node_asg.name
+}
+
+resource "aws_cloudwatch_metric_alarm" "cpu_low" {
+  alarm_name          = "cpu-usage-low"
+  comparison_operator = "LessThanThreshold"
+  evaluation_periods  = "2"
+  metric_name         = "CPUUtilization"
+  namespace           = "AWS/EC2"
+  period              = "300"
+  statistic           = "Average"
+  threshold           = "40" # Adjust this as per your requirement
+  alarm_description   = "This metric triggers when CPU usage is below 40% for 10 minutes"
+
+  dimensions = {
+    AutoScalingGroupName = aws_autoscaling_group.dev_node_asg.name
+  }
+
+  alarm_actions = [aws_autoscaling_policy.dev_node_scale_down.arn]
+}
+
