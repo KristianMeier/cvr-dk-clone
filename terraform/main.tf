@@ -175,6 +175,26 @@ resource "aws_route53_record" "cert_validation" {
   depends_on = [aws_acm_certificate.cert] 
 }
 
+resource "aws_route53_record" "www" {
+  zone_id = aws_route53_zone.kkm_zone.zone_id
+  name    = "www.kkm-terraform.com"
+  type    = "A"
+
+  alias {
+    name                   = aws_lb.alb.dns_name
+    zone_id                = aws_lb.alb.zone_id
+    evaluate_target_health = true
+  }
+}
+
+resource "aws_route53_record" "www_cname" {
+  zone_id = aws_route53_zone.kkm_zone.zone_id
+  name    = "www.kkm-terraform.com"
+  type    = "CNAME"
+  records = [aws_lb.alb.dns_name]
+  ttl     = 300
+}
+
 resource "aws_acm_certificate_validation" "cert_validation" {
   certificate_arn         = aws_acm_certificate.cert.arn
   validation_record_fqdns = length(aws_route53_record.cert_validation) > 0 ? [aws_route53_record.cert_validation[0].fqdn] : []
