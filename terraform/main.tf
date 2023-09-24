@@ -149,7 +149,7 @@ resource "aws_route53_zone" "kkm_zone" {
 
 resource "aws_acm_certificate" "cert" {
   domain_name               = "kkm-terraform.com"
-  validation_method         = "DNS"
+  validation_method         = "EMAIL"
   subject_alternative_names = ["www.kkm-terraform.com"]
 
   tags = {
@@ -169,12 +169,20 @@ resource "aws_route53_record" "cert_validation" {
   ttl     = 60
 }
 
-# resource "aws_acm_certificate_validation" "cert_validation" {
-#   certificate_arn         = aws_acm_certificate.cert.arn
-#   validation_record_fqdns = [aws_route53_record.cert_validation.fqdn]
+resource "aws_route53_record" "cert_validation_www" {
+  name    = tolist(aws_acm_certificate.cert.domain_validation_options)[1].resource_record_name
+  type    = tolist(aws_acm_certificate.cert.domain_validation_options)[1].resource_record_type
+  zone_id = aws_route53_zone.kkm_zone.zone_id
+  records = [tolist(aws_acm_certificate.cert.domain_validation_options)[1].resource_record_value]
+  ttl     = 60
+}
 
-#   depends_on = [aws_route53_record.cert_validation]
-# }
+resource "aws_acm_certificate_validation" "cert_validation" {
+  certificate_arn         = aws_acm_certificate.cert.arn
+  validation_record_fqdns = [aws_route53_record.cert_validation.fqdn]
+
+  depends_on = [aws_route53_record.cert_validation]
+}
 
 resource "aws_lb" "alb" {
   name                       = "dev-alb"
@@ -191,18 +199,18 @@ resource "aws_lb" "alb" {
   }
 }
 
-# resource "aws_lb_listener" "https_listener_443" {
-#   load_balancer_arn = aws_lb.alb.arn
-#   port              = "443"
-#   protocol          = "HTTPS"
-#   ssl_policy        = "ELBSecurityPolicy-2016-08"
-#   certificate_arn   = aws_acm_certificate_validation.cert_validation.certificate_arn
+resource "aws_lb_listener" "https_listener_443" {
+  load_balancer_arn = aws_lb.alb.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = aws_acm_certificate_validation.cert_validation.certificate_arn
 
-#   default_action {
-#     type             = "forward"
-#     target_group_arn = aws_lb_target_group.front_end.arn
-#   }
-# }
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.front_end.arn
+  }
+}
 
 resource "aws_lb_listener" "http_to_https_redirect" {
   load_balancer_arn = aws_lb.alb.arn
