@@ -137,6 +137,8 @@ resource "aws_instance" "dev_node" {
   }
 }
 
+ssh -i ~/.ssh/dev_node_key ubunt
+
 ### HTTPS ###
 
 resource "aws_route53_zone" "kkm_zone" {
@@ -175,7 +177,7 @@ resource "aws_route53_record" "cert_validation" {
 
 resource "aws_acm_certificate_validation" "cert_validation" {
   certificate_arn         = aws_acm_certificate.cert.arn
-  validation_record_fqdns = count(aws_route53_record.cert_validation) > 0 ? [aws_route53_record.cert_validation[0].fqdn] : []
+  validation_record_fqdns = length(aws_route53_record.cert_validation) > 0 ? [aws_route53_record.cert_validation[0].fqdn] : []
 
   depends_on = [aws_route53_record.cert_validation]
 }
