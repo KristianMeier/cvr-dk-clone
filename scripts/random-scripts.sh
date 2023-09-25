@@ -1,9 +1,15 @@
 # Python
 python3 -m venv /scripts/python/
-source myenv/bin/activate
+source /Users/kristianmeier/Documents/python/bin/activate
 pip install boto3
 deactivate
 rm -rf /scripts/python/
+
+#Check python intepreter
+import sys
+print(sys.executable)
+
+python3 -m venv /Users/kristianmeier/Documents/app/krme-cvr-terraform-aws/scripts/python/
 
 # new_user_data
 terraform taint aws_instance.dev_node && terraform apply -auto-approve
