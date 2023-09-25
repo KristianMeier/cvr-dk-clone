@@ -1,0 +1,12 @@
+# Python
+*.pyc
+*.pyo
+*.egg-info/
+__pycache__/
+
+# Virtual Environments
+myenv/
+*.venv/
+*.virtualenv/
+*.venv.bak/
+*.virtualenv.bak/

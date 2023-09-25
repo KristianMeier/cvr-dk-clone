@@ -81,7 +81,7 @@ resource "aws_security_group" "mtc_sg" {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"] 
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
@@ -140,26 +140,26 @@ resource "aws_instance" "dev_node" {
 
 #### ROUTE53 ####
 
-# resource "aws_route53_zone" "kkm_zone" {
-#   name = "kkm-terraform.com"
+resource "aws_route53_zone" "kkm_zone" {
+  name = "kkm-terraform.com"
 
-#   tags = {
-#     Name = "kkm-terraform-zone"
-#   }
-# }
+  tags = {
+    Name = "kkm-terraform-zone"
+  }
+}
 
-# resource "aws_route53_record" "kkm_root_A_record" {
-#   zone_id = aws_route53_zone.kkm_zone.zone_id
-#   name    = "kkm-terraform.com"
-#   type    = "A"
-#   ttl     = "300"
-#   records = [aws_eip.dev_node_eip.public_ip]
-# }
+resource "aws_route53_record" "kkm_root_A_record" {
+  zone_id = aws_route53_zone.kkm_zone.zone_id
+  name    = "kkm-terraform.com"
+  type    = "A"
+  ttl     = "300"
+  records = [aws_eip.dev_node_eip.public_ip]
+}
 
-# resource "aws_route53_record" "kkm_www_A_record" {
-#   zone_id = aws_route53_zone.kkm_zone.zone_id
-#   name    = "www.kkm-terraform.com"
-#   type    = "A"
-#   ttl     = "300"
-#   records = [aws_eip.dev_node_eip.public_ip]
-# }
+resource "aws_route53_record" "kkm_www_A_record" {
+  zone_id = aws_route53_zone.kkm_zone.zone_id
+  name    = "www.kkm-terraform.com"
+  type    = "A"
+  ttl     = "300"
+  records = [aws_eip.dev_node_eip.public_ip]
+}

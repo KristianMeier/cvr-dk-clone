@@ -1,3 +1,10 @@
+# Python
+python3 -m venv /scripts/python/
+source myenv/bin/activate
+pip install boto3
+deactivate
+rm -rf /scripts/python/
+
 # new_user_data
 terraform taint aws_instance.dev_node && terraform apply -auto-approve
 
