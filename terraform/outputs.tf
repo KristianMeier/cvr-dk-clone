@@ -9,8 +9,3 @@ output "aws-s3-bucket_my-bucket_arn" {
 output "aws-eip_dev-node-eip_public-ip" {
   value = aws_eip.dev_node_eip.public_ip
 }
-
-output "name_servers" {
-  value       = aws_route53_zone.kkm_zone.name_servers
-  description = "The name servers for the hosted zone. Set these at your domain registrar to delegate the domain to AWS Route 53."
-}
