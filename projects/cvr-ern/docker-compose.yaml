@@ -40,3 +40,12 @@ services:
       - ./api-php:/app
     env_file:
       - ./api-php/envs/${ENV}.env
+  api-django:
+    build: ./api-django
+    container_name: api-django_c
+    ports:
+      - '4003:8000'
+    volumes:
+      - ./api-django:/app
+    env_file:
+      - ./api-django/envs/${ENV}.env
