@@ -49,3 +49,19 @@ services:
       - ./api-django:/app
     env_file:
       - ./api-django/envs/${ENV}.env
+  api-go:
+    build: ./api-go
+    container_name: api-go_c
+    ports:
+      - '4004:4004'
+    volumes:
+      - ./api-go:/app
+    env_file:
+      - ./api-go/envs/${ENV}.env
+  api-symfony:
+    build: ./api-symfony
+    container_name: api-symfony_c
+    ports:
+      - '4005:4005'
+    env_file:
+      - ./api-symfony/envs/${ENV}.env
