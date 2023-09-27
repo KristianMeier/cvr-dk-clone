@@ -55,3 +55,11 @@ resource "aws_iam_instance_profile" "ec2_access_profile" {
   name = "EC2S3AccessProfile"
   role = aws_iam_role.ec2_s3_access_role.name
 }
+
+resource "aws_s3_bucket_versioning" "my_bucket_versioning" {
+  bucket = aws_s3_bucket.my_bucket.id
+  
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
