@@ -58,10 +58,3 @@ services:
       - ./api-go:/app
     env_file:
       - ./api-go/envs/${ENV}.env
-  api-symfony:
-    build: ./api-symfony
-    container_name: api-symfony_c
-    ports:
-      - '4005:4005'
-    env_file:
-      - ./api-symfony/envs/${ENV}.env
