@@ -78,24 +78,10 @@ resource "aws_security_group" "mtc_sg" {
   vpc_id      = aws_vpc.mtc_vpc.id
 
   ingress {
-    from_port   = 80 # HTTP port
-    to_port     = 80
-    protocol    = "tcp"
+    from_port   = 0 # HTTP port
+    to_port     = 0
+    protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 443 # HTTPS port
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 3000 # React app port
-    to_port     = 3000
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # You can refine this later to only the ALB's SG
   }
 
   egress {
@@ -196,7 +182,7 @@ resource "aws_route53_record" "kkm_root_A_record" {
   alias {
     name                   = aws_lb.alb.dns_name
     zone_id                = aws_lb.alb.zone_id
-    # evaluate_target_health = true
+    evaluate_target_health = true
   }
 }
 
@@ -208,7 +194,7 @@ resource "aws_route53_record" "kkm_www_A_record" {
   alias {
     name                   = aws_lb.alb.dns_name
     zone_id                = aws_lb.alb.zone_id
-   # evaluate_target_health = true
+    evaluate_target_health = true
   }
 }
 
@@ -224,14 +210,10 @@ resource "aws_lb" "alb" {
   internal                   = false
   load_balancer_type         = "application"
   security_groups            = [aws_security_group.mtc_sg.id]
-  enable_deletion_protection = true
+  enable_deletion_protection = false
   subnets                    = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
 
-  enable_cross_zone_load_balancing = true
-
-  tags = {
-    Name = "dev-alb"
-  }
+  enable_http2 = true
 }
 
 resource "aws_lb_listener" "https_listener_443" {
@@ -264,17 +246,34 @@ resource "aws_lb_listener" "http_to_https_redirect" {
 
 resource "aws_lb_target_group" "front_end" {
   name     = "dev-tg"
-  port     = 80       # Point to port 80
+  port     = 80
   protocol = "HTTP"
   vpc_id   = aws_vpc.mtc_vpc.id
+}
 
-  health_check {
-    enabled             = true
-    interval            = 30
-    path                = "/"
-    port                = "80"       # Health check on port 80
-    timeout             = 5
-    healthy_threshold   = 2
-    unhealthy_threshold = 2
+resource "aws_lb_target_group_attachment" "attach_ec2" {
+  target_group_arn = aws_lb_target_group.front_end.arn
+  target_id        = aws_instance.dev_node.id
+}
+
+resource "aws_lb_target_group" "backend_service" {
+  name     = "backend-tg"
+  port     = 4000
+  protocol = "HTTP"
+  vpc_id   = aws_vpc.mtc_vpc.id
+}
+
+resource "aws_lb_listener_rule" "backend_service_rule" {
+  listener_arn = aws_lb_listener.https_listener_443.arn
+
+  action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.backend_service.arn
+  }
+
+  condition {
+    path_pattern {
+      values = ["/api/*"] # adjust this based on your actual backend API path
+    }
   }
 }
