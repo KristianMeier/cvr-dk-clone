@@ -14,3 +14,8 @@ output "name_servers" {
   value       = aws_route53_zone.kkm_zone.name_servers
   description = "The name servers for the hosted zone. Set these at your domain registrar to delegate the domain to AWS Route 53."
 }
+
+output "alb_url" {
+  description = "The URL of the Application Load Balancer."
+  value       = "http://${aws_lb.alb.dns_name}"
+}

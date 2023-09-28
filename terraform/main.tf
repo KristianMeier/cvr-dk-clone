@@ -177,12 +177,12 @@ resource "aws_acm_certificate" "cert" {
 }
 
 resource "aws_route53_record" "cert_validation" {
-  count = length(tolist(aws_acm_certificate.cert.domain_validation_options)) > 0 ? 1 : 0
+  for_each = { for dvo in aws_acm_certificate.cert.domain_validation_options : dvo.resource_record_name => dvo }
 
-  name    = tolist(aws_acm_certificate.cert.domain_validation_options)[0].resource_record_name
-  type    = tolist(aws_acm_certificate.cert.domain_validation_options)[0].resource_record_type
+  name    = each.value.resource_record_name
+  type    = each.value.resource_record_type
   zone_id = aws_route53_zone.kkm_zone.zone_id
-  records = [tolist(aws_acm_certificate.cert.domain_validation_options)[0].resource_record_value]
+  records = [each.value.resource_record_value]
   ttl     = 60
 
   depends_on = [aws_acm_certificate.cert]
@@ -204,8 +204,12 @@ resource "aws_route53_record" "kkm_www_A_record" {
   zone_id = aws_route53_zone.kkm_zone.zone_id
   name    = "www.kkm-terraform.com"
   type    = "A"
-  ttl     = "300"
-  records = [aws_eip.dev_node_eip.public_ip]
+
+  alias {
+    name                   = aws_lb.alb.dns_name
+    zone_id                = aws_lb.alb.zone_id
+    evaluate_target_health = true
+  }
 }
 
 resource "aws_acm_certificate_validation" "cert_validation" {
@@ -220,7 +224,7 @@ resource "aws_lb" "alb" {
   internal                   = false
   load_balancer_type         = "application"
   security_groups            = [aws_security_group.mtc_sg.id]
-  enable_deletion_protection = false
+  enable_deletion_protection = true
   subnets                    = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
 
   enable_cross_zone_load_balancing = true
