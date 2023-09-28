@@ -22,39 +22,39 @@ services:
       - ./frontend/envs/${ENV}.env
     stdin_open: true
     tty: true
-  api-flask:
-    build: ./api-flask
-    container_name: api-flask_c
-    ports:
-      - '4001:4001'
-    volumes:
-      - ./api-flask:/app
-    env_file:
-      - ./api-flask/envs/${ENV}.env
-  api-php:
-    build: ./api-php
-    container_name: api-php_c
-    ports:
-      - '4002:4002'
-    volumes:
-      - ./api-php:/app
-    env_file:
-      - ./api-php/envs/${ENV}.env
-  api-django:
-    build: ./api-django
-    container_name: api-django_c
-    ports:
-      - '4003:8000'
-    volumes:
-      - ./api-django:/app
-    env_file:
-      - ./api-django/envs/${ENV}.env
-  api-go:
-    build: ./api-go
-    container_name: api-go_c
-    ports:
-      - '4004:4004'
-    volumes:
-      - ./api-go:/app
-    env_file:
-      - ./api-go/envs/${ENV}.env
+  # api-flask:
+  #   build: ./api-flask
+  #   container_name: api-flask_c
+  #   ports:
+  #     - '4001:4001'
+  #   volumes:
+  #     - ./api-flask:/app
+  #   env_file:
+  #     - ./api-flask/envs/${ENV}.env
+  # api-php:
+  #   build: ./api-php
+  #   container_name: api-php_c
+  #   ports:
+  #     - '4002:4002'
+  #   volumes:
+  #     - ./api-php:/app
+  #   env_file:
+  #     - ./api-php/envs/${ENV}.env
+  # api-django:
+  #   build: ./api-django
+  #   container_name: api-django_c
+  #   ports:
+  #     - '4003:8000'
+  #   volumes:
+  #     - ./api-django:/app
+  #   env_file:
+  #     - ./api-django/envs/${ENV}.env
+  # api-go:
+  #   build: ./api-go
+  #   container_name: api-go_c
+  #   ports:
+  #     - '4004:4004'
+  #   volumes:
+  #     - ./api-go:/app
+  #   env_file:
+  #     - ./api-go/envs/${ENV}.env
