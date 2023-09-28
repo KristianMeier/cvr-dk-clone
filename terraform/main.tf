@@ -268,17 +268,18 @@ resource "aws_lb_target_group_attachment" "attach_ec2_backend" {
   target_id        = aws_instance.dev_node.id
 }
 
-# resource "aws_lb_listener_rule" "backend_service_rule" {
-#   listener_arn = aws_lb_listener.https_listener_443.arn
+resource "aws_lb_listener" "backend_listener_4000" {
+  load_balancer_arn = aws_lb.alb.arn
+  port              = "4000"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = aws_acm_certificate_validation.cert_validation.certificate_arn
 
-#   action {
-#     type             = "forward"
-#     target_group_arn = aws_lb_target_group.backend_service.arn
-#   }
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.backend.arn
+  }
+}
 
-#   condition {
-#     path_pattern {
-#       values = ["/api/*"] # adjust this based on your actual backend API path
-#     }
-#   }
-# }
+
+

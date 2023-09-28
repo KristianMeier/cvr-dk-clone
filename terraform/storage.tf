@@ -63,3 +63,20 @@ resource "aws_s3_bucket_versioning" "my_bucket_versioning" {
     status = "Enabled"
   }
 }
+
+resource "aws_dynamodb_table" "my_table" {
+  name           = "cvr_table"
+  read_capacity  = 1
+  write_capacity = 1
+  hash_key       = "id"
+
+  attribute {
+    name = "id"
+    type = "S"
+  }
+
+  ttl {
+    attribute_name = "ttl"
+    enabled        = false
+  }
+}
