@@ -58,7 +58,7 @@ resource "aws_iam_instance_profile" "ec2_access_profile" {
 
 resource "aws_s3_bucket_versioning" "my_bucket_versioning" {
   bucket = aws_s3_bucket.my_bucket.id
-  
+
   versioning_configuration {
     status = "Enabled"
   }

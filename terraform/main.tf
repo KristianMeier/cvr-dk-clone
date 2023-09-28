@@ -78,10 +78,24 @@ resource "aws_security_group" "mtc_sg" {
   vpc_id      = aws_vpc.mtc_vpc.id
 
   ingress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    from_port   = 80 # HTTP port
+    to_port     = 80
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 443 # HTTPS port
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 3000 # React app port
+    to_port     = 3000
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"] # You can refine this later to only the ALB's SG
   }
 
   egress {
@@ -138,22 +152,52 @@ resource "aws_instance" "dev_node" {
   }
 }
 
-#### ROUTE53 ####
+### HTTPS ###
 
 resource "aws_route53_zone" "kkm_zone" {
   name = "kkm-terraform.com"
 
   tags = {
-    Name = "kkm-terraform-zone"
+    Name = "kkm-terraform-hosted-zone"
   }
+}
+
+resource "aws_acm_certificate" "cert" {
+  domain_name               = "kkm-terraform.com"
+  validation_method         = "EMAIL"
+  subject_alternative_names = ["www.kkm-terraform.com"]
+
+  tags = {
+    Name = "kkm-terraform-cert"
+  }
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+resource "aws_route53_record" "cert_validation" {
+  count = length(tolist(aws_acm_certificate.cert.domain_validation_options)) > 0 ? 1 : 0
+
+  name    = tolist(aws_acm_certificate.cert.domain_validation_options)[0].resource_record_name
+  type    = tolist(aws_acm_certificate.cert.domain_validation_options)[0].resource_record_type
+  zone_id = aws_route53_zone.kkm_zone.zone_id
+  records = [tolist(aws_acm_certificate.cert.domain_validation_options)[0].resource_record_value]
+  ttl     = 60
+
+  depends_on = [aws_acm_certificate.cert]
 }
 
 resource "aws_route53_record" "kkm_root_A_record" {
   zone_id = aws_route53_zone.kkm_zone.zone_id
   name    = "kkm-terraform.com"
   type    = "A"
-  ttl     = "300"
-  records = [aws_eip.dev_node_eip.public_ip]
+
+  alias {
+    name                   = aws_lb.alb.dns_name
+    zone_id                = aws_lb.alb.zone_id
+    evaluate_target_health = true
+  }
 }
 
 resource "aws_route53_record" "kkm_www_A_record" {
@@ -162,4 +206,71 @@ resource "aws_route53_record" "kkm_www_A_record" {
   type    = "A"
   ttl     = "300"
   records = [aws_eip.dev_node_eip.public_ip]
+}
+
+resource "aws_acm_certificate_validation" "cert_validation" {
+  certificate_arn         = aws_acm_certificate.cert.arn
+  validation_record_fqdns = length(aws_route53_record.cert_validation) > 0 ? [aws_route53_record.cert_validation[0].fqdn] : []
+
+  depends_on = [aws_route53_record.cert_validation]
+}
+
+resource "aws_lb" "alb" {
+  name                       = "dev-alb"
+  internal                   = false
+  load_balancer_type         = "application"
+  security_groups            = [aws_security_group.mtc_sg.id]
+  enable_deletion_protection = false
+  subnets                    = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
+
+  enable_cross_zone_load_balancing = true
+
+  tags = {
+    Name = "dev-alb"
+  }
+}
+
+resource "aws_lb_listener" "https_listener_443" {
+  load_balancer_arn = aws_lb.alb.arn
+  port              = "443"
+  protocol          = "HTTPS"
+  ssl_policy        = "ELBSecurityPolicy-2016-08"
+  certificate_arn   = aws_acm_certificate_validation.cert_validation.certificate_arn
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.front_end.arn
+  }
+}
+
+resource "aws_lb_listener" "http_to_https_redirect" {
+  load_balancer_arn = aws_lb.alb.arn
+  port              = "80"
+  protocol          = "HTTP"
+
+  default_action {
+    type = "redirect"
+    redirect {
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_301"
+    }
+  }
+}
+
+resource "aws_lb_target_group" "front_end" {
+  name     = "dev-tg"
+  port     = 3000
+  protocol = "HTTP"
+  vpc_id   = aws_vpc.mtc_vpc.id
+
+  health_check {
+    enabled             = true
+    interval            = 30
+    path                = "/"
+    port                = "3000"
+    timeout             = 5
+    healthy_threshold   = 2
+    unhealthy_threshold = 2
+  }
 }
