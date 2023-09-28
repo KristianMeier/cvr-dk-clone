@@ -196,7 +196,7 @@ resource "aws_route53_record" "kkm_root_A_record" {
   alias {
     name                   = aws_lb.alb.dns_name
     zone_id                = aws_lb.alb.zone_id
-    evaluate_target_health = true
+    # evaluate_target_health = true
   }
 }
 
@@ -208,7 +208,7 @@ resource "aws_route53_record" "kkm_www_A_record" {
   alias {
     name                   = aws_lb.alb.dns_name
     zone_id                = aws_lb.alb.zone_id
-    evaluate_target_health = true
+   # evaluate_target_health = true
   }
 }
 
@@ -264,7 +264,7 @@ resource "aws_lb_listener" "http_to_https_redirect" {
 
 resource "aws_lb_target_group" "front_end" {
   name     = "dev-tg"
-  port     = 3000
+  port     = 80       # Point to port 80
   protocol = "HTTP"
   vpc_id   = aws_vpc.mtc_vpc.id
 
@@ -272,7 +272,7 @@ resource "aws_lb_target_group" "front_end" {
     enabled             = true
     interval            = 30
     path                = "/"
-    port                = "3000"
+    port                = "80"       # Health check on port 80
     timeout             = 5
     healthy_threshold   = 2
     unhealthy_threshold = 2
