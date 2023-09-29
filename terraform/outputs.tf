@@ -19,3 +19,24 @@ output "alb_url" {
   description = "The URL of the Application Load Balancer."
   value       = "http://${aws_lb.alb.dns_name}"
 }
+
+output "host" {
+  description = "The connection endpoint"
+  value       = aws_db_instance.example.endpoint
+}
+
+output "rds_username" {
+  description = "The admin username for RDS instance"
+  value       = aws_db_instance.example.username
+}
+
+output "rds_password" {
+  description = "The admin password for RDS instance"
+  value       = aws_db_instance.example.password
+  sensitive   = true
+}
+
+output "rds_name" {
+  description = "The database identifier"
+  value       = aws_db_instance.example.identifier
+}

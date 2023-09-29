@@ -74,9 +74,30 @@ resource "aws_dynamodb_table" "my_table" {
     name = "id"
     type = "S"
   }
+}
 
-  ttl {
-    attribute_name = "ttl"
-    enabled        = false
+resource "aws_db_instance" "example" {
+  allocated_storage      = 20
+  storage_type           = "gp2"
+  engine                 = "mysql"
+  engine_version         = "5.7"
+  instance_class         = "db.t3.micro" # Free tier eligible
+  parameter_group_name   = "default.mysql5.7"
+  skip_final_snapshot    = true
+  db_subnet_group_name   = aws_db_subnet_group.my_subnet_group.name
+  vpc_security_group_ids = [aws_security_group.mtc_sg.id]
+  publicly_accessible    = true
+
+  identifier = "mydb-instance" # Unique name for the RDS instance
+  username   = "admin"
+  password   = "yourpassword"
+}
+
+resource "aws_db_subnet_group" "my_subnet_group" {
+  name       = "my-subnet-group"
+  subnet_ids = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
+
+  tags = {
+    Name = "My DB Subnet Group"
   }
 }

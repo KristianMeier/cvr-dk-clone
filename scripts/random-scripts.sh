@@ -1,3 +1,6 @@
+# Upload file
+scp -i path/to/your/private/key.pem path/to/your/local/file user@public-dns-name:/path/to/destination/directory
+
 # Python
 python3 -m venv /scripts/python/
 source /Users/kristianmeier/Documents/python/bin/activate
@@ -19,7 +22,6 @@ DEV_IP=$(terraform output dev_ip | tr -d '"') \
 ssh -i ~/.ssh/mtckey ec2-user@$DEV_IP
 
 [ ! -f /Users/kristianmeier/.ssh/known_hosts ] \|| rm /Users/kristianmeier/.ssh/known_hosts; ssh -i ~/.ssh/dev_node_key ec2-user@13.50.161.253
-
 
 # user_data_log
 sudo cat /var/log/cloud-init-output.log
