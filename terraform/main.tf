@@ -9,7 +9,7 @@ terraform {
 provider "aws" {
   region                   = "eu-north-1"
   shared_credentials_files = ["~/.aws/credentials"]
-  profile                  = "vscode"
+  profile                  = "Kristian"
 }
 
 #### NETWORKING ####
@@ -33,13 +33,6 @@ resource "aws_subnet" "mtc_public_subnet" {
     Name = "dev-public"
   }
 }
-
-# 4-sides-movet
-Højre-siden, 90 grader med uret
-Oppe-siden, 90 med uret
-Højre-siden, 90 grader mod uret
-Oppe-siden, 90 mod uret
-
 
 resource "aws_subnet" "mtc_public_subnet_2" {
   vpc_id                  = aws_vpc.mtc_vpc.id
@@ -99,7 +92,6 @@ resource "aws_security_group" "mtc_sg" {
   }
 }
 
-
 resource "aws_eip" "dev_node_eip" {
   domain = "vpc"
 
@@ -108,15 +100,27 @@ resource "aws_eip" "dev_node_eip" {
   }
 }
 
+resource "aws_eip" "dev_node_eip_2023" {
+  domain = "vpc"
+
+  tags = {
+    Name = "dev-node-eip-2023"
+  }
+}
+
 resource "aws_eip_association" "eip_assoc" {
   instance_id   = aws_instance.dev_node.id
   allocation_id = aws_eip.dev_node_eip.id
 }
 
+resource "aws_eip_association" "eip_assoc_2003" {
+  instance_id   = aws_instance.dev_node_2023.id
+  allocation_id = aws_eip.dev_node_eip_2023.id
+}
+
 #### COMPUTE ####
 
-resource "aws_key_pair" "mtc_auth" {
-  # Run ssh-keygen -t rsa -f ~/.ssh/dev_node_key
+resource "aws_key_pair" "dev_key_pair" {
   key_name   = "dev_node_key"
   public_key = file("~/.ssh/dev_node_key.pub")
 }
@@ -129,10 +133,10 @@ resource "aws_placement_group" "spread_pg" {
 resource "aws_instance" "dev_node" {
   ami                    = "ami-0d4f49135e57daf78"
   instance_type          = "t3.micro"
-  key_name               = aws_key_pair.mtc_auth.key_name
+  key_name               = aws_key_pair.dev_key_pair.key_name
   vpc_security_group_ids = [aws_security_group.mtc_sg.id]
   subnet_id              = aws_subnet.mtc_public_subnet.id
-  user_data              = file("../scripts/user-data-cvr-ern.sh")
+  user_data              = file("../scripts/user-data-linux-2.sh")
 
   iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
 
@@ -146,12 +150,12 @@ resource "aws_instance" "dev_node" {
 }
 
 resource "aws_instance" "dev_node_2023" {
-  ami                    = "ami-0d4f49135e57daf78"
+  ami                    = "ami-0703b5d7f7da98d1e"
   instance_type          = "t3.micro"
-  key_name               = aws_key_pair.mtc_auth.key_name
+  key_name               = aws_key_pair.dev_key_pair.key_name
   vpc_security_group_ids = [aws_security_group.mtc_sg.id]
   subnet_id              = aws_subnet.mtc_public_subnet.id
-  user_data              = file("../scripts/user-data-cvr-ern.sh")
+  user_data              = file("../scripts/user-data-linux-2023.sh")
 
   iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
 

@@ -7,7 +7,7 @@ resource "aws_launch_template" "dev_node_lt" {
   name_prefix   = "dev-node-lt-"
   image_id      = data.aws_ami.server_ami.id
   instance_type = "t3.micro"
-  key_name      = aws_key_pair.mtc_auth.key_name
+  key_name      = aws_key_pair.dev_key_pair.key_name
 
   vpc_security_group_ids = [aws_security_group.mtc_sg.id]
 

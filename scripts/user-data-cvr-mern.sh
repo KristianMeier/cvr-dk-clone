@@ -1,1 +1,0 @@
-# Nok samme som ern-stacken.

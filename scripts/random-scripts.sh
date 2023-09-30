@@ -1,6 +1,13 @@
 # Upload file
 scp -i path/to/your/private/key.pem path/to/your/local/file user@public-dns-name:/path/to/destination/directory
 
+# Create RSA key
+ssh-keygen -t rsa -f ~/.ssh/dev_node_key.rsa
+
+# Create PEM key
+ssh-keygen -t rsa -m PEM -f ~/.ssh/dev_node_key.pem
+
+
 # Python
 python3 -m venv /scripts/python/
 source /Users/kristianmeier/Documents/python/bin/activate
@@ -21,11 +28,13 @@ terraform taint aws_instance.dev_node && terraform apply -auto-approve
 DEV_IP=$(terraform output dev_ip | tr -d '"') \
 ssh -i ~/.ssh/mtckey ec2-user@$DEV_IP
 
-[ ! -f /Users/kristianmeier/.ssh/known_hosts ] \|| rm /Users/kristianmeier/.ssh/known_hosts; ssh -i ~/.ssh/dev_node_key ec2-user@13.50.161.253
+[ ! -f /Users/kristianmeier/.ssh/known_hosts ] \|| rm /Users/kristianmeier/.ssh/known_hosts; ssh -i ~/.ssh/dev_node_key.rsa ec2-user@13.50.161.253
+[ ! -f /Users/kristianmeier/.ssh/known_hosts ] \|| rm /Users/kristianmeier/.ssh/known_hosts; ssh -i ~/.ssh/dev_node_key.rsa ec2-user@13.48.144.207
+
 
 # user_data_log
 sudo cat /var/log/cloud-init-output.log
-sudo cat /var/log/cloud-init-output.log > /home/ec2-user/log.txt && cd home/ec2-user
+sudo cat /var/log/cloud-init-output.log > /home/ec2-user/log.txt && cd /home/ec2-user
 aws s3 cp /home/ec2-user/log.txt s3://krille-unikt-navn-hihi/log.txt
 aws s3 cp /home/ec2-user/log.txt s3://krille-unikt-navn-hihi/log_$(date +%Y%m%d_%H%M%S).txt
 
