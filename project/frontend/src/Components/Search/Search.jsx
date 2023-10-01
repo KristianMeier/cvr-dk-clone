@@ -6,6 +6,8 @@ import { filterCompanies } from '../../Utils/filterCompanies'
 import { useSearchContext } from '../../Context/SearchContext'
 import { SearchStatistic } from './SearchStatistic'
 import { useFetch } from '../../Hooks/useFetch'
+import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { Loading } from '../Loading'
 
 export const Search = () => {
   const {
@@ -15,9 +17,9 @@ export const Search = () => {
     isCompaniesFound,
     isSearchFieldEmpty,
   } = useSearchContext()
-  const apiData = useFetch()
+  const { apiData, loading } = useFetchTwo()
 
-  const isNoData = !apiData.searchData
+  const isNoData = !apiData?.searchData
 
   /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
@@ -25,6 +27,8 @@ export const Search = () => {
     const allCompanies = apiData.searchData.companies
     setCompanies(filterCompanies(searchField, allCompanies))
   }, [searchField])
+
+  if (loading) return <Loading />
 
   if (!isCompaniesFound && !isSearchFieldEmpty) return <SearchNoResults />
 
