@@ -3,14 +3,15 @@ import { Loading } from '../../Components/Loading'
 import { convertCompanyData } from '../../Utils/convertCompanyData'
 import { CompanyInfo } from './CompanyInfo'
 import { CompanyTable } from './CompanyTable'
-import { useFetch } from '../../Hooks/useFetch'
+import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { Error } from '../../Components/Error'
 
 export const Company = () => {
   const { routeParams } = useParams()
-  const apiData = useFetch()
-  const isNoData = !apiData.searchData
+  const { apiData, loading, error } = useFetchTwo()
 
-  if (isNoData) return <Loading />
+  if (loading) return <Loading />
+  if (error) return <Error />
 
   const companyInfoData = apiData?.searchData?.companyinfoTitles
   const lorem = apiData?.lorem

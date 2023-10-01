@@ -1,9 +1,12 @@
 const AWS = require('aws-sdk')
+const config = require('./config')
+
+const { region, accessKeyId, secretAccessKey, tableName } = config
 
 AWS.config.update({
-  region: 'eu-north-1', // For example: 'us-west-2'
-  accessKeyId: process.env.AWS_ACCESS_KEY,
-  secretAccessKey: process.env.AWS_SECRET_KEY,
+  region: region,
+  accessKeyId: accessKeyId,
+  secretAccessKey: secretAccessKey,
 })
 
 const dynamoDb = new AWS.DynamoDB.DocumentClient()
@@ -14,7 +17,7 @@ const items = apiData
 
 for (let key in items) {
   const params = {
-    TableName: 'cvr_table',
+    TableName: tableName,
     Item: {
       id: key,
       data: items[key],

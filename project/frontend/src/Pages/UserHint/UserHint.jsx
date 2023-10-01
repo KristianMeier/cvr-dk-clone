@@ -1,15 +1,16 @@
 import { useNavigate } from 'react-router-dom'
 import { SmallContainer } from '../../Components/Other/SmallContainer'
 import { LANDING_PAGE_PATH } from '../../Constants/Constants'
-import { useFetch } from '../../Hooks/useFetch'
 import { Loading } from '../../Components/Loading'
+import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { Error } from '../../Components/Error'
 
 export const UserHint = () => {
   const navigate = useNavigate()
-  const apiData = useFetch()
-  const isNoData = !apiData.searchData
+  const { apiData, loading, error } = useFetchTwo()
 
-  if (isNoData) return <Loading />
+  if (loading) return <Loading />
+  if (error) return <Error />
 
   const allCompanies = apiData.searchData.companies
 

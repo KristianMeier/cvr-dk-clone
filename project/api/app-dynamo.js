@@ -1,22 +1,17 @@
 const express = require('express')
 const cors = require('cors')
 const AWS = require('aws-sdk')
-require('dotenv').config()
+const config = require('./config')
 
 const app = express()
 app.use(cors())
 
-const PORT = process.env.PORT || 4000
-const region = process.env.REGION || 'eu-north-1'
-const accessKeyId = process.env.AWS_ACCESS_KEY
-const secretAccessKey = process.env.AWS_SECRET_KEY
-const tableName = process.env.TABLE_NAME
+const { PORT, region, accessKeyId, secretAccessKey, tableName } = config
 
-// Configure AWS SDK
 AWS.config.update({
-  region: region,
-  accessKeyId: accessKeyId,
-  secretAccessKey: secretAccessKey,
+  region,
+  accessKeyId,
+  secretAccessKey,
 })
 
 const dynamoDb = new AWS.DynamoDB.DocumentClient()

@@ -14,7 +14,12 @@ export const useFetchTwo = () => {
         setApiData(response.data)
         setError(null)
       } catch (err) {
-        setError(err)
+        setError({
+          ...err,
+          message: err?.message
+            ? err?.message
+            : 'An unexpected error occurred!',
+        })
       } finally {
         setLoading(false)
       }

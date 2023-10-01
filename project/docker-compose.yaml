@@ -9,7 +9,7 @@ services:
       - ./api:/app
       - /app/node_modules
     env_file:
-      - ./api/envs/${ENV}.env
+      - ./api/.env
   frontend:
     build: ./frontend
     container_name: frontend_c

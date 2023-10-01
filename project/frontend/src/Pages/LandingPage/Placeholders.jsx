@@ -1,13 +1,14 @@
 import { Placeholder } from '../../Components/Placeholder/Placeholder'
 import { PlaceholderWrapper } from '../../Components/Placeholder/PlaceholderWrapper'
 import { Loading } from '../../Components/Loading'
-import { useFetch } from '../../Hooks/useFetch'
+import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { Error } from '../../Components/Error'
 
 export const Placeholders = () => {
-  const apiData = useFetch()
-  const isNoData = !apiData.searchData
+  const { apiData, loading, error } = useFetchTwo()
 
-  if (isNoData) return <Loading />
+  if (loading) return <Loading />
+  if (error) return <Error />
 
   const placeholderWrapperData = [
     apiData.placeholderData.rowOne,

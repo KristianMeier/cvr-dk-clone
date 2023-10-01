@@ -6,9 +6,8 @@ import { useFetchTwo } from '../../Hooks/useFetchTwo'
 import { Error } from '../../Components/Error'
 
 export const Virkopedia = () => {
-  const { apiData, loading, error } = useFetchTwo()
-
   const [activeButtonIndex, setActiveButtonIndex] = useState(0)
+  const { apiData, loading, error } = useFetchTwo()
 
   if (loading) return <Loading />
   if (error) return <Error />

@@ -16,6 +16,7 @@ export const Search = () => {
     isSearchFieldEmpty,
   } = useSearchContext()
   const apiData = useFetch()
+
   const isNoData = !apiData.searchData
 
   /* eslint-disable react-hooks/exhaustive-deps */
