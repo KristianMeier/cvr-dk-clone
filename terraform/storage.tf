@@ -1,8 +1,5 @@
-#### STORAGE ####
-
 resource "aws_s3_bucket" "my_bucket" {
   bucket = "krille-unikt-navn-hihi"
-  # force_destroy = true
 }
 
 resource "aws_s3_bucket_server_side_encryption_configuration" "my_bucket_sse" {

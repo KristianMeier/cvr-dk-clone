@@ -12,7 +12,6 @@ provider "aws" {
   profile                  = "Kristian"
 }
 
-#### NETWORKING ####
 resource "aws_vpc" "mtc_vpc" {
   cidr_block           = "10.123.0.0/16"
   enable_dns_hostnames = true
@@ -78,7 +77,7 @@ resource "aws_security_group" "mtc_sg" {
   vpc_id      = aws_vpc.mtc_vpc.id
 
   ingress {
-    from_port   = 0 # HTTP port
+    from_port   = 0
     to_port     = 0
     protocol    = "-1"
     cidr_blocks = ["0.0.0.0/0"]
@@ -92,18 +91,6 @@ resource "aws_security_group" "mtc_sg" {
   }
 }
 
-resource "aws_key_pair" "dev_key_pair" {
-  key_name   = "dev_node_key"
-  public_key = file("~/.ssh/dev_node_key.pub")
-}
-
-resource "aws_placement_group" "spread_pg" {
-  name     = "my-spread-placement-group"
-  strategy = "spread"
-}
-
-# Amazon Linux 2 specific resources
-
 resource "aws_instance" "dev_node" {
   ami                    = "ami-0d4f49135e57daf78"
   instance_type          = "t3.micro"
@@ -115,61 +102,10 @@ resource "aws_instance" "dev_node" {
   iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
 
   root_block_device {
-    volume_size = var.volume_size
+    volume_size = 10
   }
 
   tags = {
     Name = "dev-node"
   }
 }
-
-resource "aws_eip" "dev_node_eip" {
-  domain = "vpc"
-
-  tags = {
-    Name = "dev-node-eip"
-  }
-}
-
-resource "aws_eip_association" "eip_assoc" {
-  instance_id   = aws_instance.dev_node.id
-  allocation_id = aws_eip.dev_node_eip.id
-}
-
-# Amazon Linux 2023 specific resources
-
-# resource "aws_instance" "dev_node_2023" {
-#   ami                    = "ami-0703b5d7f7da98d1e"
-#   instance_type          = "t3.micro"
-#   key_name               = aws_key_pair.dev_key_pair.key_name
-#   vpc_security_group_ids = [aws_security_group.mtc_sg.id]
-#   subnet_id              = aws_subnet.mtc_public_subnet.id
-#   user_data              = file("../scripts/user-data-linux-2023.sh")
-
-#   iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
-
-#   root_block_device {
-#     volume_size = var.volume_size
-#   }
-
-#   tags = {
-#     Name = "dev-node-2023"
-#   }
-# }
-
-# resource "aws_eip" "dev_node_eip_2023" {
-#   domain = "vpc"
-
-#   tags = {
-#     Name = "dev-node-eip-2023"
-#   }
-# }
-
-# resource "aws_eip_association" "eip_assoc_2003" {
-#   instance_id   = aws_instance.dev_node_2023.id
-#   allocation_id = aws_eip.dev_node_eip_2023.id
-# }
-
-
-
-

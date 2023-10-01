@@ -130,7 +130,7 @@ resource "aws_instance" "dev_node" {
   iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
 
   root_block_device {
-    volume_size = var.volume_size
+    volume_size = 10
   }
 
   tags = {
