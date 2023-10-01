@@ -2,12 +2,12 @@ import { useNavigate } from 'react-router-dom'
 import { SmallContainer } from '../../Components/Other/SmallContainer'
 import { LANDING_PAGE_PATH } from '../../Constants/Constants'
 import { Loading } from '../../Components/Loading'
-import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { useFetch } from '../../Hooks/useFetch'
 import { Error } from '../../Components/Error'
 
 export const UserHint = () => {
   const navigate = useNavigate()
-  const { apiData, loading, error } = useFetchTwo()
+  const { apiData, loading, error } = useFetch()
 
   if (loading) return <Loading />
   if (error) return <Error />

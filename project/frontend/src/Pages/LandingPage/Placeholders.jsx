@@ -1,11 +1,11 @@
 import { Placeholder } from '../../Components/Placeholder/Placeholder'
 import { PlaceholderWrapper } from '../../Components/Placeholder/PlaceholderWrapper'
 import { Loading } from '../../Components/Loading'
-import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { useFetch } from '../../Hooks/useFetch'
 import { Error } from '../../Components/Error'
 
 export const Placeholders = () => {
-  const { apiData, loading, error } = useFetchTwo()
+  const { apiData, loading, error } = useFetch()
 
   if (loading) return <Loading />
   if (error) return <Error />

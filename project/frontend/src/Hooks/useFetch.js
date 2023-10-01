@@ -3,11 +3,30 @@ import axios from 'axios'
 import { API_ENDPOINT } from '../Constants/Constants'
 
 export const useFetch = () => {
-  const [apiData, setApiData] = useState({})
+  const [apiData, setApiData] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
-    axios.get(API_ENDPOINT).then((response) => setApiData(response.data))
-  }, [apiData])
+    const fetchData = async () => {
+      try {
+        const response = await axios.get(API_ENDPOINT)
+        setApiData(response.data)
+        setError(null)
+      } catch (err) {
+        setError({
+          ...err,
+          message: err?.message
+            ? err?.message
+            : 'An unexpected error occurred!',
+        })
+      } finally {
+        setLoading(false)
+      }
+    }
 
-  return apiData
+    fetchData()
+  }, [])
+
+  return { apiData, loading, error }
 }

@@ -1,7 +1,7 @@
-import { useFetchTwo } from '../Hooks/useFetchTwo'
+import { useFetch } from '../Hooks/useFetch'
 
 export const Error = () => {
-  const { error } = useFetchTwo()
+  const { error } = useFetch()
 
   return <h2>{error?.message}</h2>
 }

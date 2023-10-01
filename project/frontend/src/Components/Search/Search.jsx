@@ -6,7 +6,6 @@ import { filterCompanies } from '../../Utils/filterCompanies'
 import { useSearchContext } from '../../Context/SearchContext'
 import { SearchStatistic } from './SearchStatistic'
 import { useFetch } from '../../Hooks/useFetch'
-import { useFetchTwo } from '../../Hooks/useFetchTwo'
 import { Loading } from '../Loading'
 
 export const Search = () => {
@@ -17,7 +16,7 @@ export const Search = () => {
     isCompaniesFound,
     isSearchFieldEmpty,
   } = useSearchContext()
-  const { apiData, loading } = useFetchTwo()
+  const { apiData, loading } = useFetch()
 
   const isNoData = !apiData?.searchData
 

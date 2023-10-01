@@ -10,13 +10,13 @@ output "aws-eip_dev-node-eip_public-ip" {
   value = aws_eip.dev_node_eip.public_ip
 }
 
-output "aws-instance_dev-node_public_ip_2023" {
-  value = aws_instance.dev_node_2023.public_ip
-}
+# output "aws-instance_dev-node_public_ip_2023" {
+#   value = aws_instance.dev_node_2023.public_ip
+# }
 
-output "aws-eip_dev-node-eip_public-ip_2023" {
-  value = aws_eip.dev_node_eip_2023.public_ip
-}
+# output "aws-eip_dev-node-eip_public-ip_2023" {
+#   value = aws_eip.dev_node_eip_2023.public_ip
+# }
 
 # output "name_servers" {
 #   value       = aws_route53_zone.kkm_zone.name_servers

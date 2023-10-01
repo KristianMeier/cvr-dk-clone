@@ -2,12 +2,12 @@ import { VirkopediaArticle } from './VirkopediaArticle'
 import { VirkopediaTab } from './VirkopediaTab'
 import { useState } from 'react'
 import { Loading } from '../../Components/Loading'
-import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { useFetch } from '../../Hooks/useFetch'
 import { Error } from '../../Components/Error'
 
 export const Virkopedia = () => {
   const [activeButtonIndex, setActiveButtonIndex] = useState(0)
-  const { apiData, loading, error } = useFetchTwo()
+  const { apiData, loading, error } = useFetch()
 
   if (loading) return <Loading />
   if (error) return <Error />

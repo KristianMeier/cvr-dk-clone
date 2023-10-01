@@ -3,12 +3,12 @@ import { Loading } from '../../Components/Loading'
 import { convertCompanyData } from '../../Utils/convertCompanyData'
 import { CompanyInfo } from './CompanyInfo'
 import { CompanyTable } from './CompanyTable'
-import { useFetchTwo } from '../../Hooks/useFetchTwo'
+import { useFetch } from '../../Hooks/useFetch'
 import { Error } from '../../Components/Error'
 
 export const Company = () => {
   const { routeParams } = useParams()
-  const { apiData, loading, error } = useFetchTwo()
+  const { apiData, loading, error } = useFetch()
 
   if (loading) return <Loading />
   if (error) return <Error />
