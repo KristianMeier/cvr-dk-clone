@@ -22,7 +22,7 @@ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 sudo cat /var/log/cloud-init-output.log | aws s3 cp - s3://krille-unikt-navn-hihi/log_$(date +%Y%m%d_%H%M%S).txt
 
 # Run Docker Compose
-sudo docker-compose up
+sudo ENV=prod docker-compose up
 
 # Nedenstående virker ikke, men køres for at logge. Det virker når commands kører manuelt og sequentielt.
 aws s3 cp s3://krille-unikt-navn-hihi/id_rsa /home/ec2-user/.ssh/id_rsa

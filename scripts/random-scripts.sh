@@ -52,6 +52,9 @@ docker ps -a
 ENV=dev docker-compose up
 docker-compose down --rmi all -v
 
+# Get into Docker container
+docker exec -it <container-id> bash
+
 # SSH ind i private, der ikke virker (kun manuelt)
 aws s3 cp s3://krille-unikt-navn-hihi/id_rsa /home/ec2-user/.ssh/id_rsa
 aws s3 cp s3://krille-unikt-navn-hihi/id_rsa.pub /home/ec2-user/.ssh/id_rsa.pub

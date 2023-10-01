@@ -7,19 +7,23 @@ const app = express()
 app.use(cors())
 
 const PORT = process.env.PORT || 4000
+const region = process.env.REGION || 'eu-north-1'
+const accessKeyId = process.env.AWS_ACCESS_KEY
+const secretAccessKey = process.env.AWS_SECRET_KEY
+const tableName = process.env.TABLE_NAME
 
 // Configure AWS SDK
 AWS.config.update({
-  region: 'eu-north-1',
-  accessKeyId: process.env.AWS_ACCESS_KEY,
-  secretAccessKey: process.env.AWS_SECRET_KEY,
+  region: region,
+  accessKeyId: accessKeyId,
+  secretAccessKey: secretAccessKey,
 })
 
 const dynamoDb = new AWS.DynamoDB.DocumentClient()
 
 app.get('/', (req, res) => {
   const params = {
-    TableName: 'cvr_table',
+    TableName: tableName,
   }
 
   dynamoDb.scan(params, (err, data) => {

@@ -2,13 +2,13 @@ const express = require('express')
 const cors = require('cors')
 require('dotenv').config()
 
-const apiData = require('./data/apiData.js')
+const apiData = require('./apiData.js')
 
 const app = express()
 
 app.use(cors())
 
-const PORT = process.env.PORT || 4000
+const PORT = process.env.PORT || 4001
 
 app.get('/', (req, res) => {
   res.json(apiData)

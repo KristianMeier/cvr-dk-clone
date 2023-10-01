@@ -92,34 +92,6 @@ resource "aws_security_group" "mtc_sg" {
   }
 }
 
-resource "aws_eip" "dev_node_eip" {
-  domain = "vpc"
-
-  tags = {
-    Name = "dev-node-eip"
-  }
-}
-
-resource "aws_eip" "dev_node_eip_2023" {
-  domain = "vpc"
-
-  tags = {
-    Name = "dev-node-eip-2023"
-  }
-}
-
-resource "aws_eip_association" "eip_assoc" {
-  instance_id   = aws_instance.dev_node.id
-  allocation_id = aws_eip.dev_node_eip.id
-}
-
-resource "aws_eip_association" "eip_assoc_2003" {
-  instance_id   = aws_instance.dev_node_2023.id
-  allocation_id = aws_eip.dev_node_eip_2023.id
-}
-
-#### COMPUTE ####
-
 resource "aws_key_pair" "dev_key_pair" {
   key_name   = "dev_node_key"
   public_key = file("~/.ssh/dev_node_key.pub")
@@ -129,6 +101,8 @@ resource "aws_placement_group" "spread_pg" {
   name     = "my-spread-placement-group"
   strategy = "spread"
 }
+
+# Amazon Linux 2 specific resources
 
 resource "aws_instance" "dev_node" {
   ami                    = "ami-0d4f49135e57daf78"
@@ -149,24 +123,52 @@ resource "aws_instance" "dev_node" {
   }
 }
 
-resource "aws_instance" "dev_node_2023" {
-  ami                    = "ami-0703b5d7f7da98d1e"
-  instance_type          = "t3.micro"
-  key_name               = aws_key_pair.dev_key_pair.key_name
-  vpc_security_group_ids = [aws_security_group.mtc_sg.id]
-  subnet_id              = aws_subnet.mtc_public_subnet.id
-  user_data              = file("../scripts/user-data-linux-2023.sh")
-
-  iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
-
-  root_block_device {
-    volume_size = var.volume_size
-  }
+resource "aws_eip" "dev_node_eip" {
+  domain = "vpc"
 
   tags = {
-    Name = "dev-node-2023"
+    Name = "dev-node-eip"
   }
 }
+
+resource "aws_eip_association" "eip_assoc" {
+  instance_id   = aws_instance.dev_node.id
+  allocation_id = aws_eip.dev_node_eip.id
+}
+
+# Amazon Linux 2023 specific resources
+
+# resource "aws_instance" "dev_node_2023" {
+#   ami                    = "ami-0703b5d7f7da98d1e"
+#   instance_type          = "t3.micro"
+#   key_name               = aws_key_pair.dev_key_pair.key_name
+#   vpc_security_group_ids = [aws_security_group.mtc_sg.id]
+#   subnet_id              = aws_subnet.mtc_public_subnet.id
+#   user_data              = file("../scripts/user-data-linux-2023.sh")
+
+#   iam_instance_profile = aws_iam_instance_profile.ec2_access_profile.name
+
+#   root_block_device {
+#     volume_size = var.volume_size
+#   }
+
+#   tags = {
+#     Name = "dev-node-2023"
+#   }
+# }
+
+# resource "aws_eip" "dev_node_eip_2023" {
+#   domain = "vpc"
+
+#   tags = {
+#     Name = "dev-node-eip-2023"
+#   }
+# }
+
+# resource "aws_eip_association" "eip_assoc_2003" {
+#   instance_id   = aws_instance.dev_node_2023.id
+#   allocation_id = aws_eip.dev_node_eip_2023.id
+# }
 
 
 
