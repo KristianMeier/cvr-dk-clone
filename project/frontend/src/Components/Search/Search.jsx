@@ -27,8 +27,6 @@ export const Search = () => {
     setCompanies(filterCompanies(searchField, allCompanies))
   }, [searchField])
 
-  if (loading) return <Loading />
-
   if (!isCompaniesFound && !isSearchFieldEmpty) return <SearchNoResults />
 
   if (isCompaniesFound)

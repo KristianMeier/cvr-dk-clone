@@ -4,6 +4,7 @@ sudo yum update -y
 sudo yum install git -y
 cd /home/ec2-user
 sudo mkdir repo && cd repo
+chmod -R 777 .
 git clone https://github.com/KristianMeier/krme-cvr-terraform-aws.git .
 cd project
 
