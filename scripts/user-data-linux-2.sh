@@ -5,7 +5,7 @@ sudo yum install git -y
 cd /home/ec2-user
 sudo mkdir repo && cd repo
 git clone https://github.com/KristianMeier/krme-cvr-terraform-aws.git .
-cd projects/cvr-ern
+cd project
 
 # Install Docker
 sudo amazon-linux-extras install docker -y
