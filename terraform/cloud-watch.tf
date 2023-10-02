@@ -22,7 +22,7 @@ resource "aws_cloudwatch_metric_alarm" "ec2_high_cpu" {
   threshold           = "85"
   alarm_description   = "This metric checks EC2 instances for high CPU usage"
   alarm_actions       = [aws_sns_topic.cpu_alarm_topic.arn]
-  
+
   dimensions = {
     InstanceId = aws_instance.dev_node.id
   }

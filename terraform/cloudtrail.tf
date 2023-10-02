@@ -10,14 +10,10 @@ resource "aws_kms_alias" "cloudtrail_kms_key_alias" {
 }
 
 resource "aws_cloudtrail" "main" {
-  name                          = "my-cloudtrail"
-  s3_bucket_name                = aws_s3_bucket.my_bucket.bucket
+  name           = "my-cloudtrail"
+  s3_bucket_name = aws_s3_bucket.my_bucket.bucket
   include_global_service_events = true
   is_multi_region_trail         = true
-
-  # Enable log file validation
   enable_log_file_validation = true
-
-  # Encrypt the logs with AWS Key Management Service (KMS)
   kms_key_id = aws_kms_key.cloudtrail_kms_key.arn
 }

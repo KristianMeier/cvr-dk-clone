@@ -3,7 +3,7 @@ resource "aws_cloudfront_origin_access_identity" "oai" {
 }
 
 resource "aws_cloudfront_distribution" "s3_distribution" {
-  enabled             = true
+  enabled = true
 
   origin {
     domain_name = aws_s3_bucket.my_bucket.bucket_regional_domain_name
