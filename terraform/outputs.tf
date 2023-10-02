@@ -15,3 +15,4 @@ output "alb_url" {
   description = "The URL of the Application Load Balancer."
   value       = "http://${aws_lb.alb.dns_name}"
 }
+

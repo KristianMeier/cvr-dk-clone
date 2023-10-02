@@ -34,8 +34,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "my_bucket_lifecycle" {
 resource "aws_iam_policy" "s3_access_policy" {
   name        = "S3AccessPolicy"
   description = "My policy that grants read and write access to a specific S3 bucket"
-
-  policy = jsonencode(var.s3_access_policy)
+  policy      = jsonencode(var.s3_access_policy)
 }
 
 resource "aws_iam_role" "ec2_s3_access_role" {
