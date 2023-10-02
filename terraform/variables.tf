@@ -20,30 +20,9 @@ variable "s3_access_policy" {
 
 variable "s3_bucket_policy" {
   type = any
-
   default = {
     Version = "2012-10-17",
-    Id      = "PolicyForCloudFrontPrivateContent",
-    Statement = [
-      {
-        Sid    = "Grant CloudFront Origin Access Identity OAI permission to read the bucket",
-        Effect = "Allow",
-        Principal = {
-          AWS = "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity E3KQYHDS1D48EM"
-        },
-        Action   = "s3:GetObject",
-        Resource = "arn:aws:s3:::krille-unikt-navn-hihi/*",
-      },
-    ],
-  }
-}
-
-variable "ec2_s3_access_role" {
-  type = any
-
-  default = {
-    Version = "2012-10-17",
-    Id      = "CombinedPolicyForCloudFrontAndCloudTrail",
+    Id      = "PolicyForCloudTrailAndCloudFront",
     Statement = [
       {
         Sid    = "Grant CloudFront Origin Access Identity OAI permission to read the bucket",

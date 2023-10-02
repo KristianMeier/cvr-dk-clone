@@ -38,8 +38,9 @@ resource "aws_iam_policy" "s3_access_policy" {
 
 resource "aws_iam_role" "ec2_s3_access_role" {
   name               = "EC2S3AccessRole"
-  assume_role_policy = jsonencode(var.ec2_s3_access_role)
+  assume_role_policy = data.aws_iam_policy_document.ec2_assume_role_policy.json
 }
+
 
 resource "aws_iam_role_policy_attachment" "attach_s3_access_policy" {
   policy_arn = aws_iam_policy.s3_access_policy.arn
@@ -65,15 +66,22 @@ resource "aws_s3_bucket_policy" "my_bucket_policy" {
   policy = jsonencode(var.s3_bucket_policy)
 }
 
+resource "aws_kms_key" "cloudtrail_kms_key" {
+  description             = "KMS Key for CloudTrail"
+  enable_key_rotation     = true
+  deletion_window_in_days = 7
+}
 
-resource "aws_dynamodb_table" "my_table" {
-  name           = "cvr_table"
-  read_capacity  = 1
-  write_capacity = 1
-  hash_key       = "id"
+resource "aws_kms_alias" "cloudtrail_kms_key_alias" {
+  name          = "alias/MyCloudTrailKey"
+  target_key_id = aws_kms_key.cloudtrail_kms_key.key_id
+}
 
-  attribute {
-    name = "id"
-    type = "S"
-  }
+resource "aws_cloudtrail" "main" {
+  name                          = "my-cloudtrail"
+  s3_bucket_name                = aws_s3_bucket.my_bucket.bucket
+  include_global_service_events = true
+  is_multi_region_trail         = true
+  enable_log_file_validation    = true
+  kms_key_id                    = aws_kms_key.cloudtrail_kms_key.arn
 }
