@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { MY_ACCOUNT_PATH } from '../../Constants/Constants'
 import { useAuthContext } from '../../Context/AuthContext'
 import { Form } from '../../Components/Other/Form'
 import { TextInput } from '../../Components/Other/TextInput'
+import { routing } from '../../Constants/routing'
 
 export const SignInPage = () => {
   const [name, setName] = useState('')
@@ -22,28 +22,30 @@ export const SignInPage = () => {
     }
 
     logIn(userObject)
-    navigate(MY_ACCOUNT_PATH)
+    navigate(routing.myaccount.path)
     setName('')
     setPassword('')
   }
 
   return (
-    <div className='sign-in-page'>
+    <div className="sign-in-page">
       <h2>Login Page</h2>
-      <article className='sign-in-container'>
-        <Form onClick={handleSubmit} btnText='Sign In'>
+      <article className="sign-in-container">
+        <Form
+          onClick={handleSubmit}
+          btnText="Sign In">
           <TextInput
-            placeholder='Insert name...'
+            placeholder="Insert name..."
             value={name}
-            type='text'
+            type="text"
             onChange={(e) => setName(e.target.value)}
             autoFocus
           />
           <TextInput
-            placeholder='Insert password...'
+            placeholder="Insert password..."
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            type='text'
+            type="text"
           />
         </Form>
       </article>

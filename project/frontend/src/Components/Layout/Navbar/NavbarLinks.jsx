@@ -2,12 +2,11 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
   LOG_OUT_LOCAL_STORAGE_VALUE,
-  MY_ACCOUNT_PATH,
-  SIGN_IN_PAGE_PATH,
   THEME_LOCAL_STORAGE_KEY,
 } from '../../../Constants/Constants'
 import { useAuthContext } from '../../../Context/AuthContext'
 import { useThemeContext } from '../../../Context/ThemeContext'
+import { routing } from '../../../Constants/routing'
 
 export const NavbarLinks = ({ linksContainerRef, linksRef }) => {
   const { loginValue } = useAuthContext()
@@ -18,17 +17,27 @@ export const NavbarLinks = ({ linksContainerRef, linksRef }) => {
   }, [theme])
 
   return (
-    <div className='links-container' ref={linksContainerRef}>
-      <ul className='links' ref={linksRef}>
-        <button className='theme-btn' onClick={() => toggleTheme()}>
+    <div
+      className="links-container"
+      ref={linksContainerRef}>
+      <ul
+        className="links"
+        ref={linksRef}>
+        <button
+          className="theme-btn"
+          onClick={() => toggleTheme()}>
           {isDarkTheme ? 'Light Theme' : 'Dark Theme'}
         </button>
         {loginValue !== LOG_OUT_LOCAL_STORAGE_VALUE ? (
-          <Link className='nav-links' to={MY_ACCOUNT_PATH}>
+          <Link
+            className="nav-links"
+            to={routing.myaccount.path}>
             My Account
           </Link>
         ) : (
-          <Link className='nav-links' to={SIGN_IN_PAGE_PATH}>
+          <Link
+            className="nav-links"
+            to={routing.signinpage.path}>
             Sign In
           </Link>
         )}

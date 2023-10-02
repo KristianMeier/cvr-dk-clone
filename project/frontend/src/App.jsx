@@ -1,44 +1,48 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './Components/Layout/Layout'
-import { Virkopedia } from './Pages/Virkopedia/Virkopedia'
-import { MyAccount } from './Pages/MyAccount/MyAccount'
-import { NoRoute } from './Pages/NoRoute/NoRoute'
-import { Company } from './Pages/Company/Company'
-import { LandingPage } from './Pages/LandingPage/LandingPage'
-import { NoAccess } from './Pages/NoAccess/NoAccess'
 import { ProtectedRoute } from './Components/Layout/ProtectedRoute/ProtectedRoute'
-import { SignInPage } from './Pages/SignInPage/SignInPage'
-import {
-  COMPANY_PATH,
-  LANDING_PAGE_PATH,
-  MY_ACCOUNT_PATH,
-  NO_ACCESS_PATH,
-  NO_ROUTE_PATH,
-  SIGN_IN_PAGE_PATH,
-  USER_HINT_PATH,
-  VIRKOPEDIA_PATH,
-} from './Constants/Constants'
-import { UserHint } from './Pages/UserHint/UserHint'
+import { routing } from './Constants/routing'
 
 export const App = () => (
   <BrowserRouter>
     <Routes>
-      <Route path={LANDING_PAGE_PATH} element={<Layout />}>
-        <Route index element={<LandingPage />} />
-        <Route path={VIRKOPEDIA_PATH} element={<Virkopedia />} />
-        <Route path={SIGN_IN_PAGE_PATH} element={<SignInPage />} />
-        <Route path={COMPANY_PATH} element={<Company />} />
-        <Route path={USER_HINT_PATH} element={<UserHint />} />
+      <Route element={<Layout />}>
         <Route
-          path={MY_ACCOUNT_PATH}
-          element={
-            <ProtectedRoute>
-              <MyAccount />
-            </ProtectedRoute>
-          }
+          index
+          element={routing.landingpage.element}
         />
-        <Route path={NO_ACCESS_PATH} element={<NoAccess />} />
-        <Route path={NO_ROUTE_PATH} element={<NoRoute />} />
+        <Route
+          path={routing.virkopedia.path}
+          element={routing.virkopedia.element}
+        />
+        <Route
+          path={routing.about.path}
+          element={routing.about.element}
+        />
+        <Route
+          path={routing.signinpage.path}
+          element={routing.signinpage.element}
+        />
+        <Route
+          path={routing.company.path}
+          element={routing.company.element}
+        />
+        <Route
+          path={routing.userhint.path}
+          element={routing.userhint.element}
+        />
+        <Route
+          path={routing.myaccount.path}
+          element={<ProtectedRoute>{routing.myaccount.element}</ProtectedRoute>}
+        />
+        <Route
+          path={routing.noaccess.path}
+          element={routing.noaccess.element}
+        />
+        <Route
+          path={routing.noroute.path}
+          element={routing.noroute.element}
+        />
       </Route>
     </Routes>
   </BrowserRouter>

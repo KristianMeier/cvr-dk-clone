@@ -1,9 +1,9 @@
 import { useRef, useEffect } from 'react'
 import { FaBars } from 'react-icons/fa'
-import { LANDING_PAGE_PATH } from '../../../Constants/Constants'
 import { useNavbarContext } from '../../../Context/NavbarContext'
 import { TextLink } from '../../Other/TextLink'
 import { NavbarLinks } from './NavbarLinks'
+import { routing } from '../../../Constants/routing'
 
 export const Navbar = () => {
   const { showLinks, toggleLinks } = useNavbarContext()
@@ -18,11 +18,17 @@ export const Navbar = () => {
   }, [showLinks])
 
   return (
-    <nav className='navbar'>
-      <div className='nav-center'>
-        <div className='nav-header'>
-          <TextLink path={LANDING_PAGE_PATH} text='Virk.dk' virkdk />
-          <button className='nav-toggle' onClick={() => toggleLinks()}>
+    <nav className="navbar">
+      <div className="nav-center">
+        <div className="nav-header">
+          <TextLink
+            path={routing.landingpage.path}
+            text="Virk.dk"
+            virkdk
+          />
+          <button
+            className="nav-toggle"
+            onClick={() => toggleLinks()}>
             <FaBars />
           </button>
         </div>

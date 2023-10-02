@@ -1,4 +1,4 @@
-import { LANDING_PAGE_PATH } from '../../../Constants/Constants'
+import { routing } from '../../../Constants/routing'
 import { staticData } from '../../../Constants/staticData'
 import { TextLink } from '../../Other/TextLink'
 import { FooterSection } from './FooterSection'
@@ -14,7 +14,7 @@ export const Footer = () => (
     <div className="footer-center">
       <section className="footer-section virkdk-container">
         <TextLink
-          path={LANDING_PAGE_PATH}
+          path={routing.landingpage.path}
           text="Virk.dk"
           virkdk
         />

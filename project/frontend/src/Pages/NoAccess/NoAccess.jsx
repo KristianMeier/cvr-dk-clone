@@ -1,15 +1,15 @@
 import { useNavigate } from 'react-router'
 import { SmallContainer } from '../../Components/Other/SmallContainer'
-import { SIGN_IN_PAGE_PATH } from '../../Constants/Constants'
+import { routing } from '../../Constants/routing'
 
 export const NoAccess = () => {
   const navigate = useNavigate()
 
   return (
     <SmallContainer
-      title='You need to sign in to access your SmallContainer'
-      onClick={() => navigate(SIGN_IN_PAGE_PATH)}
-      btnText='Sign In'
+      title="You need to sign in to access your Account"
+      onClick={() => navigate(routing.signinpage.path)}
+      btnText="Sign In"
     />
   )
 }

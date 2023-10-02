@@ -1,17 +1,23 @@
+import { routing } from './routing'
+
 export const staticData = {
   headerData: {
     titleLinks: [
       {
         text: 'Search CVR',
-        link: '/',
+        link: routing.landingpage.path,
       },
       {
-        text: 'Help - Virkopedia',
-        link: '/virkopedia',
+        text: 'Virkopedia',
+        link: routing.virkopedia.path,
       },
       {
         text: 'My Account',
-        link: '/myaccount',
+        link: routing.myaccount.path,
+      },
+      {
+        text: 'About',
+        link: routing.about.path,
       },
     ],
   },

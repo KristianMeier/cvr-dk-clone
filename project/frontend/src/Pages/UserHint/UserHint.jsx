@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom'
 import { SmallContainer } from '../../Components/Other/SmallContainer'
-import { LANDING_PAGE_PATH } from '../../Constants/Constants'
 import { Loading } from '../../Components/Loading'
 import { useFetch } from '../../Hooks/useFetch'
 import { Error } from '../../Components/Error'
+import { routing } from '../../Constants/routing'
 
 export const UserHint = () => {
   const navigate = useNavigate()
@@ -21,7 +21,7 @@ export const UserHint = () => {
   return (
     <SmallContainer
       title="Beneath are the companies in the database"
-      onClick={() => navigate(LANDING_PAGE_PATH)}
+      onClick={() => navigate(routing.landingpage.path)}
       btnText="To Frontpage"
       content={companyNames}
     />

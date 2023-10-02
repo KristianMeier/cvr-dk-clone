@@ -4,12 +4,12 @@ import { SmallContainer } from '../../Components/Other/SmallContainer'
 import { Modal } from '../../Components/Other/Modal'
 import {
   AUTH_LOCAL_STORAGE_KEY,
-  LANDING_PAGE_PATH,
   LOG_OUT_LOCAL_STORAGE_VALUE,
 } from '../../Constants/Constants'
 import { useAuthContext } from '../../Context/AuthContext'
 import { useModal } from '../../Hooks/useModal'
 import { getLocalStorage } from '../../Utils/getLocalStorage'
+import { routing } from '../../Constants/routing'
 
 export const MyAccount = () => {
   const { logOut } = useAuthContext()
@@ -33,16 +33,16 @@ export const MyAccount = () => {
         onClick={() => {
           toggleModal()
         }}
-        btnText='Log Out'
+        btnText="Log Out"
       />
       <AddEmployees />
       <Modal
-        title='You want to sign out?'
+        title="You want to sign out?"
         isModalVisible={isModalVisible}
         onYes={() => {
           logOut()
           toggleModal()
-          navigate(LANDING_PAGE_PATH)
+          navigate(routing.landingpage.path)
         }}
         onNo={() => {
           toggleModal()
