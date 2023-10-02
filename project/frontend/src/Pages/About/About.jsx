@@ -10,7 +10,7 @@ export const About = () => {
       title={'About The Project'}
       content={
         <img
-          src="/images/terraform.png"
+          src="https://di8gmwvxboupb.cloudfront.net/static/terraform.png"
           alt="Terraform"
         />
       }
