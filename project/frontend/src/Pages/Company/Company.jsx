@@ -1,14 +1,15 @@
 import { Link, useParams } from 'react-router-dom'
-import { Loading } from '../../Components/Loading'
+import { Loading } from '../../Components/Other/Loading.jsx'
 import { convertCompanyData } from '../../Utils/convertCompanyData'
 import { CompanyInfo } from './CompanyInfo'
 import { CompanyTable } from './CompanyTable'
 import { useFetch } from '../../Hooks/useFetch'
-import { Error } from '../../Components/Error'
+import { Error } from '../../Components/Other/Error.jsx'
+import { API_ENDPOINT } from '../../Constants/Constants'
 
 export const Company = () => {
   const { routeParams } = useParams()
-  const { apiData, loading, error } = useFetch()
+  const { apiData, loading, error } = useFetch(API_ENDPOINT)
 
   if (loading) return <Loading />
   if (error) return <Error />

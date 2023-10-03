@@ -11,6 +11,9 @@ export const DARK_THEME = 'dark-theme'
 export const API_ENDPOINT =
   process.env.REACT_APP_API_ENDPOINT || 'http://localhost:4000'
 
+export const LAMBDA_ENDPOINT =
+  'https://7442y0q1sl.execute-api.eu-north-1.amazonaws.com/test/'
+
 // Add Employees
 export const EMPLOYEE_LOCAL_STORAGE_KEY = 'employees'
 export const NO_EMPLOYEES_LOCAL_STORAGE_VALUE = '[]'

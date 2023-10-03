@@ -1,11 +1,12 @@
 import { Placeholder } from '../../Components/Placeholder/Placeholder'
 import { PlaceholderWrapper } from '../../Components/Placeholder/PlaceholderWrapper'
-import { Loading } from '../../Components/Loading'
+import { Loading } from '../../Components/Other/Loading.jsx'
 import { useFetch } from '../../Hooks/useFetch'
-import { Error } from '../../Components/Error'
+import { Error } from '../../Components/Other/Error'
+import { API_ENDPOINT } from '../../Constants/Constants'
 
 export const Placeholders = () => {
-  const { apiData, loading, error } = useFetch()
+  const { apiData, loading, error } = useFetch(API_ENDPOINT)
 
   if (loading) return <Loading />
   if (error) return <Error />

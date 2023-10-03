@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-import { API_ENDPOINT } from '../Constants/Constants'
+import { LAMBDA_ENDPOINT } from '../Constants/Constants'
 
-export const useFetch = () => {
+export const useFetch = (endPoint) => {
   const [apiData, setApiData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -10,7 +10,7 @@ export const useFetch = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(API_ENDPOINT)
+        const response = await axios.get(endPoint)
         setApiData(response.data)
         setError(null)
       } catch (err) {

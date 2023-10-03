@@ -1,5 +1,5 @@
 resource "aws_iam_role" "lambda_role" {
-  name = "filterCompaniesLambdaRole"
+  name = "cvrDkTitleLambdaRole"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17",
@@ -27,8 +27,8 @@ resource "aws_iam_role_policy_attachment" "lambda_logs" {
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
 }
 
-resource "aws_lambda_function" "filter_companies" {
-  function_name = "filterCompaniesFunction"
+resource "aws_lambda_function" "cvr_dk" {
+  function_name = "cvrDkTitleFunction"
   handler       = "index.handler"
   runtime       = "nodejs18.x"
   role          = aws_iam_role.lambda_role.arn
@@ -38,8 +38,8 @@ resource "aws_lambda_function" "filter_companies" {
 }
 
 resource "aws_api_gateway_rest_api" "api" {
-  name        = "FilterCompaniesAPI"
-  description = "API for filtering companies"
+  name        = "CvrTitleAPI"
+  description = "API for fetching cvr.dk title"
 }
 
 resource "aws_api_gateway_method" "root_get" {
@@ -56,12 +56,12 @@ resource "aws_api_gateway_integration" "root_get_integration" {
 
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = aws_lambda_function.filter_companies.invoke_arn
+  uri                     = aws_lambda_function.cvr_dk.invoke_arn
 }
 
 resource "aws_lambda_permission" "apigw" {
   action        = "lambda:InvokeFunction"
-  function_name = aws_lambda_function.filter_companies.function_name
+  function_name = aws_lambda_function.cvr_dk.function_name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_api_gateway_rest_api.api.execution_arn}/*/*"
 }

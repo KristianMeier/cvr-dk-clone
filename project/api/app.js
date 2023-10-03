@@ -13,6 +13,17 @@ app.get('/', (req, res) => {
   res.json(apiData)
 })
 
+app.get('/title', async (req, res) => {
+  try {
+    const response = await axios.get(
+      'https://a7gs6oafz5.execute-api.eu-north-1.amazonaws.com/test'
+    )
+    res.json(response.data)
+  } catch (error) {
+    res.status(500).json({ message: 'Failed to fetch data from external API' })
+  }
+})
+
 // Middleware for handling 404 - Not Found
 app.use((req, res, next) => {
   const err = new Error('Not Found')
