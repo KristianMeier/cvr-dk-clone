@@ -1,16 +1,13 @@
-# Create the SNS topic for notifications
 resource "aws_sns_topic" "cpu_alarm_topic" {
   name = "cpu-alarm-topic"
 }
 
-# Email subscription for the SNS topic
 resource "aws_sns_topic_subscription" "email_subscription" {
   topic_arn = aws_sns_topic.cpu_alarm_topic.arn
   protocol  = "email"
   endpoint  = "kristiankassoemeier@gmail.com"
 }
 
-# CloudWatch alarm for EC2 instance's CPU utilization
 resource "aws_cloudwatch_metric_alarm" "ec2_high_cpu" {
   alarm_name          = "ec2-high-cpu"
   comparison_operator = "GreaterThanThreshold"

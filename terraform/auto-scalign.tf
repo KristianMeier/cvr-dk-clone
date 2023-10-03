@@ -42,7 +42,6 @@ resource "aws_autoscaling_group" "dev_node_asg" {
   health_check_type   = "EC2"
 }
 
-# Scale Up Policy & Alarm
 resource "aws_autoscaling_policy" "dev_node_scale_up" {
   name                   = "scale-up"
   scaling_adjustment     = 1
@@ -59,7 +58,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   namespace           = "AWS/EC2"
   period              = "300"
   statistic           = "Average"
-  threshold           = "70" # Adjust this as per your requirement
+  threshold           = "70"
   alarm_description   = "This metric triggers when CPU usage is above 70% for 10 minutes"
 
   dimensions = {
@@ -69,7 +68,6 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   alarm_actions = [aws_autoscaling_policy.dev_node_scale_up.arn]
 }
 
-# Scale Down Policy & Alarm
 resource "aws_autoscaling_policy" "dev_node_scale_down" {
   name                   = "scale-down"
   scaling_adjustment     = -1
@@ -86,7 +84,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_low" {
   namespace           = "AWS/EC2"
   period              = "300"
   statistic           = "Average"
-  threshold           = "40" # Adjust this as per your requirement
+  threshold           = "40"
   alarm_description   = "This metric triggers when CPU usage is below 40% for 10 minutes"
 
   dimensions = {

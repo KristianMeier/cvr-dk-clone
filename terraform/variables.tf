@@ -18,6 +18,24 @@ variable "s3_access_policy" {
   }
 }
 
+variable "lambda_policy"{
+  type = any
+
+  default = {
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Action = "sts:AssumeRole",
+        Principal = {
+          Service = "lambda.amazonaws.com"
+        },
+        Effect = "Allow",
+        Sid    = ""
+      }
+    ]
+  }
+}
+
 variable "s3_bucket_policy" {
   type = any
   default = {
