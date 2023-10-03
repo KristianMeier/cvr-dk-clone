@@ -7,6 +7,10 @@ ssh-keygen -t rsa -f ~/.ssh/dev_node_key.rsa
 # Create PEM key
 ssh-keygen -t rsa -m PEM -f ~/.ssh/dev_node_key.pem
 
+# Copy all the bucket to local directory
+aws s3 cp s3://krille-unikt-navn-hihi local-directory/ --recursive
+
+
 
 # Python
 python3 -m venv /scripts/python/
