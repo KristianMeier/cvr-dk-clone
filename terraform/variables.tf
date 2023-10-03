@@ -22,7 +22,6 @@ variable "s3_bucket_policy" {
   type = any
   default = {
     Version = "2012-10-17",
-    Id      = "PolicyForCloudTrailAndCloudFront",
     Statement = [
       {
         Sid    = "Grant CloudFront Origin Access Identity OAI permission to read the bucket",
@@ -32,29 +31,6 @@ variable "s3_bucket_policy" {
         },
         Action   = "s3:GetObject",
         Resource = "arn:aws:s3:::krille-unikt-navn-hihi/*",
-      },
-      {
-        Sid    = "CloudTrailGetBucketAcl",
-        Effect = "Allow",
-        Principal = {
-          Service = "cloudtrail.amazonaws.com"
-        },
-        Action   = "s3:GetBucketAcl",
-        Resource = "arn:aws:s3:::krille-unikt-navn-hihi"
-      },
-      {
-        Sid    = "CloudTrailPutObject",
-        Effect = "Allow",
-        Principal = {
-          Service = "cloudtrail.amazonaws.com"
-        },
-        Action   = "s3:PutObject",
-        Resource = "arn:aws:s3:::krille-unikt-navn-hihi/AWSLogs/*",
-        Condition = {
-          StringEquals = {
-            "s3:x-amz-acl" = "bucket-owner-full-control"
-          }
-        }
       }
     ]
   }

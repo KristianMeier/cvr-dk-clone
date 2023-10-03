@@ -1,17 +1,12 @@
-#### AUTO SCALING GROUP RESOURCES ####
-
-## Note: maybe delete the EC2 instance resource and just use the launch template resource instead?
-## So it's just the autoscaling group that creates the instances.
-
 resource "aws_launch_template" "dev_node_lt" {
   name_prefix   = "dev-node-lt-"
-  image_id      = data.aws_ami.server_ami.id
+  image_id      = "ami-0d4f49135e57daf78"
   instance_type = "t3.micro"
   key_name      = aws_key_pair.dev_key_pair.key_name
 
   vpc_security_group_ids = [aws_security_group.mtc_sg.id]
 
-  user_data = file("../scripts/user-data-cvr-ern.sh")
+  user_data = base64encode(file("../scripts/user-data-linux-2.sh"))
 
   iam_instance_profile {
     name = aws_iam_instance_profile.ec2_access_profile.name
@@ -33,6 +28,7 @@ resource "aws_launch_template" "dev_node_lt" {
 }
 
 resource "aws_autoscaling_group" "dev_node_asg" {
+  name = "dev-asg"
   launch_template {
     id      = aws_launch_template.dev_node_lt.id
     version = "$Latest"
@@ -40,7 +36,7 @@ resource "aws_autoscaling_group" "dev_node_asg" {
 
   desired_capacity    = 2
   min_size            = 2
-  max_size            = 5
+  max_size            = 3
   vpc_zone_identifier = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
   target_group_arns   = [aws_lb_target_group.front_end.arn]
   health_check_type   = "EC2"

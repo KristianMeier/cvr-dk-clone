@@ -34,7 +34,7 @@ resource "aws_lambda_function" "filter_companies" {
   role          = aws_iam_role.lambda_role.arn
 
   s3_bucket = "krille-unikt-navn-hihi"
-  s3_key    = "lambdaFilterCompanies.js.zip"
+  s3_key    = "lambdaFilterCompaniesNew.js.zip"
 }
 
 resource "aws_api_gateway_rest_api" "api" {
@@ -53,6 +53,25 @@ resource "aws_api_gateway_method" "options" {
   resource_id   = aws_api_gateway_resource.resource.id
   http_method   = "OPTIONS"
   authorization = "NONE"
+}
+
+resource "aws_api_gateway_integration_response" "options" {
+  depends_on = [aws_api_gateway_integration.options]
+
+  rest_api_id = aws_api_gateway_rest_api.api.id
+  resource_id = aws_api_gateway_resource.resource.id
+  http_method = aws_api_gateway_method.options.http_method
+  status_code = "200"
+
+  response_templates = {
+    "application/json" = ""
+  }
+
+  response_parameters = {
+    "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
+    "method.response.header.Access-Control-Allow-Methods" = "'*'",
+    "method.response.header.Access-Control-Allow-Origin"  = "'*'",
+  }
 }
 
 resource "aws_api_gateway_method_response" "options_200" {
@@ -79,22 +98,7 @@ resource "aws_api_gateway_integration" "options" {
   type = "MOCK"
 }
 
-resource "aws_api_gateway_integration_response" "options" {
-  rest_api_id = aws_api_gateway_rest_api.api.id
-  resource_id = aws_api_gateway_resource.resource.id
-  http_method = aws_api_gateway_method.options.http_method
-  status_code = "200"
 
-  response_templates = {
-    "application/json" = ""
-  }
-
-  response_parameters = {
-    "method.response.header.Access-Control-Allow-Headers" = "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'",
-    "method.response.header.Access-Control-Allow-Methods" = "'*'",
-    "method.response.header.Access-Control-Allow-Origin"  = "'*'",
-  }
-}
 
 resource "aws_api_gateway_method" "method" {
   rest_api_id   = aws_api_gateway_rest_api.api.id
@@ -122,11 +126,9 @@ resource "aws_lambda_permission" "apigw" {
 }
 
 resource "aws_api_gateway_deployment" "deployment" {
-  depends_on  = [aws_api_gateway_integration.integration, aws_api_gateway_integration.options]
+  depends_on  = [aws_api_gateway_integration.root_integration]
   rest_api_id = aws_api_gateway_rest_api.api.id
   stage_name  = "test"
 }
 
-output "api_url" {
-  value = "${aws_api_gateway_deployment.deployment.invoke_url}/"
-}
+
