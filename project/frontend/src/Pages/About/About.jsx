@@ -12,7 +12,7 @@ export const About = () => {
       content={
         <div>
           <img
-            src="https://di8gmwvxboupb.cloudfront.net/static/terraform.png"
+            src="https://dkxdco2sxpp8z.cloudfront.net/terraform.png"
             alt="Terraform"
           />
           <DataFromLambda />
