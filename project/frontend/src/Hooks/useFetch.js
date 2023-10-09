@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react'
 import axios from 'axios'
-import { LAMBDA_ENDPOINT } from '../Constants/Constants'
 
 export const useFetch = (endPoint) => {
   const [apiData, setApiData] = useState(null)

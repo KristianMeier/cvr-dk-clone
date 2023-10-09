@@ -10,21 +10,21 @@ services:
       - /app/node_modules
     env_file:
       - ./api/.env
-frontend:
-  build: ./frontend
-  container_name: frontend_c
-  ports:
-    - '80:3000'
-  volumes:
-    - ./frontend:/app
-    - /app/node_modules
-  env_file:
-    - ./frontend/envs/${ENV}.env
-  environment:
-    - REACT_APP_CLOUDFRONT_ENDPOINT=${CLOUDFRONT_ENDPOINT}
-    - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
-  stdin_open: true
-  tty: true
+  frontend:
+    build: ./frontend
+    container_name: frontend_c
+    ports:
+      - '80:3000'
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    env_file:
+      - ./frontend/envs/${ENV}.env
+    environment:
+      - REACT_APP_CLOUDFRONT_ENDPOINT=${CLOUDFRONT_ENDPOINT}
+      - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
+    stdin_open: true
+    tty: true
   # api-flask:
   #   build: ./apis/api-flask
   #   container_name: api-flask_c
