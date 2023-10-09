@@ -11,8 +11,17 @@ export const DARK_THEME = 'dark-theme'
 export const API_ENDPOINT =
   process.env.REACT_APP_API_ENDPOINT || 'http://localhost:4000'
 
-export const LAMBDA_ENDPOINT =
-  'https://7442y0q1sl.execute-api.eu-north-1.amazonaws.com/test/'
+export const LAMBDA_ENDPOINT = process.env.REACT_APP_LAMBDA_ENDPOINT || {
+  data: { title: 'Cvr.dk :)' },
+}
+
+const CLOUDFRONT_ENDPOINT = process.env.REACT_APP_CLOUDFRONT_ENDPOINT
+const LOGO_PATH_EXTERNAL = `${CLOUDFRONT_ENDPOINT}/terraform.png`
+const LOGO_PATH_FAILOVER = '/terraform_failover.jpeg'
+
+export const LOGO_PATH = CLOUDFRONT_ENDPOINT
+  ? LOGO_PATH_EXTERNAL
+  : LOGO_PATH_FAILOVER
 
 // Add Employees
 export const EMPLOYEE_LOCAL_STORAGE_KEY = 'employees'

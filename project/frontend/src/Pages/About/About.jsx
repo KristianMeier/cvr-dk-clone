@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router'
 import { SmallContainer } from '../../Components/Other/SmallContainer'
 import { routing } from '../../Constants/routing'
 import { DataFromLambda } from './DataFromLambda'
+import { LOGO_PATH_EXTERNAL } from '../../Constants/Constants'
 
 export const About = () => {
   const navigate = useNavigate()
@@ -12,8 +13,8 @@ export const About = () => {
       content={
         <div>
           <img
-            src="https://dkxdco2sxpp8z.cloudfront.net/terraform.png"
-            alt="Terraform"
+            src={LOGO_PATH_EXTERNAL}
+            alt="Terraform Logo"
           />
           <DataFromLambda />
         </div>
