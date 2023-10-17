@@ -1,6 +1,10 @@
 # Install
 
-- ENV=dev docker-compose up
+- npn i and api and frontend folder
+
+# Run
+
+- LAMBDA_ENDPOINT=https://1emnh0zee1.execute-api.eu-north-1.amazonaws.com/test/ CLOUDFRONT_ENDPOINT=https://dkxdco2sxpp8z.cloudfront.net/ docker-compose up
 
 # React App Dev
 

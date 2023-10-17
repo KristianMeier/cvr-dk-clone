@@ -20,9 +20,9 @@ services:
       - /app/node_modules
     env_file:
       - ./frontend/envs/${ENV}.env
-    # environment:
-    #   - REACT_APP_CLOUDFRONT_ENDPOINT=${CLOUDFRONT_ENDPOINT}
-    #   - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
+    environment:
+      - REACT_APP_CLOUDFRONT_ENDPOINT=${CLOUDFRONT_ENDPOINT}
+      - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
     stdin_open: true
     tty: true
   # api-flask:
