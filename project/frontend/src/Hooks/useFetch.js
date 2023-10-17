@@ -25,7 +25,7 @@ export const useFetch = (endPoint) => {
     }
 
     fetchData()
-  }, [])
+  }, [endPoint])
 
   return { apiData, loading, error }
 }
