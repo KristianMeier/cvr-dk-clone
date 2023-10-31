@@ -1,6 +1,6 @@
 # Install
 
-- npn i and api and frontend folder
+- npm i and api and frontend folder.
 
 # Run (when not provisioned in terraform)
 
