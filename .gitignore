@@ -10,6 +10,7 @@ python/
 *.virtualenv/
 *.venv.bak/
 *.virtualenv.bak/
+*.vscode*
 
 # Local .terraform directories
 **/.terraform/*
