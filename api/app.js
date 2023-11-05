@@ -5,37 +5,27 @@ const config = require('./config')
 
 const app = express()
 app.use(cors())
+app.use(express.json())
 
 const { PORT, region, accessKeyId, secretAccessKey, tableName } = config
 
-AWS.config.update({
-  region,
-  accessKeyId,
-  secretAccessKey,
-})
-
+AWS.config.update({ region, accessKeyId, secretAccessKey })
 const dynamoDb = new AWS.DynamoDB.DocumentClient()
 
-app.get('/', (req, res) => {
-  const params = {
-    TableName: tableName,
-  }
+app.get('/', async (req, res) => {
+  const params = { TableName: tableName }
 
-  dynamoDb.scan(params, (err, data) => {
-    if (err) {
-      console.error(
-        'Unable to fetch items. Error:',
-        JSON.stringify(err, null, 2)
-      )
-      res.status(500).json({ error: 'Failed to retrieve data.' })
-    } else {
-      const responseData = data.Items.reduce((acc, item) => {
-        acc[item.id] = item.data
-        return acc
-      }, {})
-      res.json(responseData)
-    }
-  })
+  try {
+    const data = await dynamoDb.scan(params).promise() // Use async/await instead of callbacks
+    const responseData = data.Items.reduce((acc, item) => {
+      acc[item.id] = item.data
+      return acc
+    }, {})
+    res.json(responseData)
+  } catch (err) {
+    console.error('Unable to fetch items. Error:', JSON.stringify(err, null, 2))
+    res.status(500).json({ error: 'Failed to retrieve data.' })
+  }
 })
 
 app.listen(PORT, () => {
