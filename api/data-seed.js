@@ -1,5 +1,7 @@
 const AWS = require('aws-sdk')
-const config = require('./config')
+const config = require('./config.js')
+
+const dynamoDb = new AWS.DynamoDB.DocumentClient()
 
 const { region, accessKeyId, secretAccessKey, tableName } = config
 
@@ -9,11 +11,7 @@ AWS.config.update({
   secretAccessKey: secretAccessKey,
 })
 
-const dynamoDb = new AWS.DynamoDB.DocumentClient()
-
-const apiData = require('./apiData.js')
-
-const items = apiData
+const items = require('./data.js')
 
 for (let key in items) {
   const params = {

@@ -1,47 +1,43 @@
 const express = require('express')
 const cors = require('cors')
+const AWS = require('aws-sdk')
 const config = require('./config')
 
-const apiData = require('./apiData.js')
-const { PORT } = config
-
 const app = express()
-
 app.use(cors())
 
+const { PORT, region, accessKeyId, secretAccessKey, tableName } = config
+
+AWS.config.update({
+  region,
+  accessKeyId,
+  secretAccessKey,
+})
+
+const dynamoDb = new AWS.DynamoDB.DocumentClient()
+
 app.get('/', (req, res) => {
-  res.json(apiData)
-})
-
-app.get('/title', async (req, res) => {
-  try {
-    const response = await axios.get(
-      'https://a7gs6oafz5.execute-api.eu-north-1.amazonaws.com/test'
-    )
-    res.json(response.data)
-  } catch (error) {
-    res.status(500).json({ message: 'Failed to fetch data from external API' })
+  const params = {
+    TableName: tableName,
   }
-})
 
-// Middleware for handling 404 - Not Found
-app.use((req, res, next) => {
-  const err = new Error('Not Found')
-  err.status = 404
-  next(err)
-})
-
-// Error-handling middleware
-app.use((err, req, res, next) => {
-  // Set HTTP status code. If the error doesn't have a status, default to 500 - Internal Server Error.
-  res.status(err.status || 500)
-  res.json({
-    error: {
-      message: err.message,
-    },
+  dynamoDb.scan(params, (err, data) => {
+    if (err) {
+      console.error(
+        'Unable to fetch items. Error:',
+        JSON.stringify(err, null, 2)
+      )
+      res.status(500).json({ error: 'Failed to retrieve data.' })
+    } else {
+      const responseData = data.Items.reduce((acc, item) => {
+        acc[item.id] = item.data
+        return acc
+      }, {})
+      res.json(responseData)
+    }
   })
 })
 
 app.listen(PORT, () => {
-  console.log(`listening...`)
+  console.log(`Server running on port ${PORT}...`)
 })
