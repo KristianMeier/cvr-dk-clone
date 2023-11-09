@@ -1,8 +1,8 @@
 import { useFetch } from '../../Hooks/useFetch'
-import { LAMBDA_DATA } from '../../Constants/Constants'
+import { LAMBDA_ENDPOINT_DATA } from '../../Constants/Constants'
 
 export const DataFromLambda = () => {
-  const { apiData, loading, error } = useFetch(LAMBDA_DATA)
+  const { apiData, loading, error } = useFetch(LAMBDA_ENDPOINT_DATA)
 
   if (loading) return <p>Loading</p>
   if (error) return <p>No access data from Lambda.</p>

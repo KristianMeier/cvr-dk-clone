@@ -6,7 +6,7 @@ import { filterCompanies } from '../../Utils/filterCompanies'
 import { useSearchContext } from '../../Context/SearchContext'
 import { SearchStatistic } from './SearchStatistic'
 import { useFetch } from '../../Hooks/useFetch'
-import { API_ENDPOINT } from '../../Constants/Constants'
+import { DEFAULT_API_ENDPOINT } from '../../Constants/Constants'
 
 export const Search = () => {
   const {
@@ -16,7 +16,7 @@ export const Search = () => {
     isCompaniesFound,
     isSearchFieldEmpty,
   } = useSearchContext()
-  const { apiData } = useFetch(API_ENDPOINT)
+  const { apiData } = useFetch(DEFAULT_API_ENDPOINT)
 
   const isNoData = !apiData?.searchData
 

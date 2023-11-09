@@ -4,11 +4,11 @@ import { useState } from 'react'
 import { Loading } from '../../Components/Other/Loading.jsx'
 import { useFetch } from '../../Hooks/useFetch'
 import { Error } from '../../Components/Other/Error'
-import { API_ENDPOINT } from '../../Constants/Constants'
+import { DEFAULT_API_ENDPOINT } from '../../Constants/Constants'
 
 export const Virkopedia = () => {
   const [activeButtonIndex, setActiveButtonIndex] = useState(0)
-  const { apiData, loading, error } = useFetch(API_ENDPOINT)
+  const { apiData, loading, error } = useFetch(DEFAULT_API_ENDPOINT)
 
   if (loading) return <Loading />
   if (error) return <Error />

@@ -1,6 +1,6 @@
 import { SmallContainer } from '../../Components/Other/SmallContainer'
 import { DataFromLambda } from './DataFromLambda'
-import { TERRAFORM_LOGO } from '../../Constants/Constants'
+import { TERRAFORM_LOGO_URL } from '../../Constants/Constants'
 
 export const About = () => (
   <SmallContainer
@@ -9,7 +9,7 @@ export const About = () => (
         <>
           <h3>Image served by CloudFront</h3>
           <img
-            src={TERRAFORM_LOGO}
+            src={TERRAFORM_LOGO_URL}
             alt="Terraform Logo"
           />
         </>
