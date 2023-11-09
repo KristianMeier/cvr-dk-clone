@@ -7,7 +7,7 @@
 
 See Section 3 for explanation for this command:
 
-`LAMBDA_ENDPOINT=https://sqean3mfr7.execute-api.eu-north-1.amazonaws.com/test/ CLOUDFRONT_ENDPOINT=https://d2k8le1j0g99tn.cloudfront.net/ docker-compose up`
+`LAMBDA_ENDPOINT=https://sqean3mfr7.execute-api.eu-north-1.amazonaws.com/test/ CLOUDFRONT_ENDPOINT=d3b56yv83obhg9.cloudfront.net docker-compose up`
 
 ### 3. User_data
 
