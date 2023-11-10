@@ -1,5 +1,5 @@
 resource "aws_launch_template" "dev_node_lt" {
-  image_id               = "ami-08643f3d47b5e8eca"
+  image_id               = var.ami-id
   name_prefix            = "dev-node-lt"
   instance_type          = "t3.micro"
   key_name               = module.key_pairs.key_pair_name

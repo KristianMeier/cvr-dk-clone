@@ -1,6 +1,13 @@
 terraform {
   required_version = ">= 0.14.0"
 
+  cloud {
+    organization = "krme-org"
+
+    workspaces {
+      name = "kkm-terraform-development"
+    }
+  }
   required_providers {
     aws = {
       source = "hashicorp/aws"

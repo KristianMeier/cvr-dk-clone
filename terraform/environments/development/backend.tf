@@ -1,13 +1,13 @@
-terraform {
-  cloud {
-    organization = "krme-org"
+# terraform {
+#   cloud {
+#     organization = "krme-org"
 
-    workspaces {
-      name = "kkm-terraform-development"
-    }
-  }
-}
+#     workspaces {
+#       name = "kkm-terraform-development"
+#     }
+#   }
+# }
 
-provider "aws" {
-  region = "eu-north-1"
-}
+# provider "aws" {
+#   region = "eu-north-1"
+# }
