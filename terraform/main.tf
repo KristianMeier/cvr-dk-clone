@@ -110,12 +110,20 @@ module "route_53_zone" {
 }
 
 module "route_53_record" {
-  source = "./dns/route_53_record"
+  source          = "./dns/route_53_record"
+  cert            = module.acm.cert
+  cert_validation = module.acm.cert_validation
+  kkm_zone_id     = module.route_53_zone.kkm_zone.zone_id
 }
 
 # Certificates
 module "acm" {
   source = "./certificate/acm"
+  kkm_root_A_record = module.route_53_record.kkm_root_A_record
+  kkm_www_A_record = module.route_53_record.kkm_www_A_record
+  cert_validation_1 = module.route_53_record.cert_validation_1
+  cert_validation_2 = module.route_53_record.cert_validation_2
+  kkm_zone_id       = module.route_53_zone.kkm_zone.zone_id
 }
 
 

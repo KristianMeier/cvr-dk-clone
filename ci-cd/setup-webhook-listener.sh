@@ -11,9 +11,6 @@ sudo systemctl daemon-reload
 sudo systemctl enable webhook_listener.service
 sudo systemctl start webhook_listener.service
 
-
-
-
 hej = 
 cat <<'EOT' >/usr/local/bin/webhook_listener.py
               #! /usr/bin/env python3

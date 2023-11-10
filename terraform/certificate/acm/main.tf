@@ -15,11 +15,11 @@ resource "aws_acm_certificate" "cert" {
 resource "aws_acm_certificate_validation" "cert_validation" {
   certificate_arn = aws_acm_certificate.cert.arn
   validation_record_fqdns = [
-    aws_route53_record.cert_validation_1.fqdn,
-    aws_route53_record.cert_validation_2.fqdn,
+    var.cert_validation_1.fqdn,
+    var.cert_validation_2.fqdn,
   ]
   depends_on = [
-    aws_route53_record.cert_validation_1,
-    aws_route53_record.cert_validation_2,
+    var.cert_validation_1,
+    var.cert_validation_2,
   ]
 }
