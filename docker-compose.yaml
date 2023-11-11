@@ -27,12 +27,11 @@ services:
     tty: true
   webhook-listener:
     build: ./deployment
-    container_name: webhook_listener
+    container_name: deployment
     ports:
-      - '5000:5000'
+      - '6000:6000'
     volumes:
-      - ./backend:/path/to/backend # Adjust this to the correct path
-      - ./frontend:/path/to/frontend # Adjust this to the correct path
-      - /var/run/docker.sock:/var/run/docker.sock # For Docker control inside the container
-    environment:
-      - NODE_ENV=production
+      - ./backend:/app
+      - ./frontend:/app
+      # For Docker control inside the container
+      - /var/run/docker.sock:/var/run/docker.sock

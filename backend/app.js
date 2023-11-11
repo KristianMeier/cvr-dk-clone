@@ -7,7 +7,7 @@ const app = express()
 app.use(cors())
 app.use(express.json())
 
-const { PORT, region, accessKeyId, secretAccessKey, tableName } = config
+const { port, region, accessKeyId, secretAccessKey, tableName } = config
 
 AWS.config.update({ region, accessKeyId, secretAccessKey })
 const dynamoDb = new AWS.DynamoDB.DocumentClient()
@@ -28,6 +28,6 @@ app.get('/', async (req, res) => {
   }
 })
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}...`)
+app.listen(port, () => {
+  console.log(`Server running on port ${port}...`)
 })

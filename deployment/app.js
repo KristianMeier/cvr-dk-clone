@@ -1,28 +1,28 @@
 const express = require('express')
 const bodyParser = require('body-parser')
 const { exec } = require('child_process')
+const config = require('./config')
 
 const app = express()
-const port = 3000
+
+const { port, webHookSecret } = config
 
 app.use(bodyParser.json())
 
-const secret = 'YOUR_SECRET_TOKEN' // Replace with your secret token
-
 app.post('/webhook', (req, res) => {
-  if (req.query.secret !== secret) {
+  if (req.query.webHookSecret !== webHookSecret) {
     return res.status(403).send('Forbidden')
   }
 
   if (req.headers['x-github-event'] === 'push') {
     console.log('Push event received')
 
-    // Inline script to pull the latest code and restart the application
     const updateScript = `
-            cd /path/to/your/repository &&
-            git pull &&
-            ENV=prod docker-compose up --build
-        `
+      cd /home/ec2-user/repo &&
+      export GIT_TOKEN=$(aws ssm get-parameter --name "github_token" --query "Parameter.Value" --output text) &&
+      git pull https://${GIT_TOKEN}@github.com/KristianMeier/cvr-dk-clone.git &&
+      ENV=prod docker-compose up --build
+    `
 
     exec(updateScript, (err, stdout, stderr) => {
       if (err) {
@@ -39,5 +39,5 @@ app.post('/webhook', (req, res) => {
 })
 
 app.listen(port, () => {
-  console.log(`Webhook listener running on port ${port}`)
+  console.log(`Webhook listener running on PORT ${port}`)
 })
