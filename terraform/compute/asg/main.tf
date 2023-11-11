@@ -19,15 +19,15 @@ resource "aws_autoscaling_group" "dev_node_asg" {
   desired_capacity    = 1
   min_size            = 1
   max_size            = 2
-  vpc_zone_identifier = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
-  target_group_arns   = [aws_lb_target_group.backend.arn, aws_lb_target_group.front_end.arn]
+  vpc_zone_identifier = [var.mtc_public_subnet_id, var.mtc_public_subnet_2_id]
+  target_group_arns   = [var.target_group_backend_arn, var.target_group_frontend_arn]
 
   health_check_type         = "ELB"
   health_check_grace_period = 300
   force_delete              = true
 
   launch_template {
-    id      = aws_launch_template.dev_node_lt.id
+    id      = var.launch_template_id
     version = "$Latest"
   }
 }

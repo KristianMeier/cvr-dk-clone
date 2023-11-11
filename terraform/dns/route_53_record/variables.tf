@@ -1,6 +1,11 @@
-variable "cert_validation" {
-  description = "The name of the cert validation 1 record"
-  type        = any
+variable "alb_alias_name" {
+  description = "The name of the alias"
+  type        = string
+}
+
+variable "alb_alias_zone_id" {
+  description = "The name of the zone"
+  type        = string
 }
 
 variable "kkm_zone_id" {
@@ -10,5 +15,10 @@ variable "kkm_zone_id" {
 
 variable "cert" {
   description = "The name of the cert"
+  type        = any
+}
+
+variable "dvo" {
+  description = "The name of the dvo"
   type        = any
 }

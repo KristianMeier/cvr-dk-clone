@@ -19,7 +19,7 @@ data "aws_iam_policy_document" "dynamodb_policy_doc" {
       "dynamodb:Query",
       "dynamodb:DeleteItem",
     ]
-    effect   = "Allow"
+    effect    = "Allow"
     resources = ["arn:aws:dynamodb:*:*:table/${aws_dynamodb_table.my_table.name}}"]
   }
 }

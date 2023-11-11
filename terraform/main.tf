@@ -15,6 +15,9 @@ terraform {
   }
 }
 
+# Process
+# aws_subnet.mtc_public_subnet.id
+
 # Compute
 module "lambda" {
   source                    = "./compute/lambda"
@@ -22,7 +25,10 @@ module "lambda" {
 }
 
 module "launch_template" {
-  source = "./compute/launch_template"
+  source                    = "./compute/launch_template"
+  key_pair_name             = module.key_pair.aws_key_pair.dev_key_pair.key_name
+  security_group_id         = module.security_group.aws_security_group.mtc_sg.id
+  iam_instance_profile_name = module.dynamo_db.aws_iam_instance_profile.ec2_profile.name
 }
 
 module "placement_group" {
@@ -30,7 +36,12 @@ module "placement_group" {
 }
 
 module "asg" {
-  source = "./compute/asg"
+  source                    = "./compute/asg"
+  mtc_public_subnet_id      = module.subnet.mtc_public_subnet.id
+  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2.id
+  target_group_backend_arn  = module.alb_target_group.aws_lb_target_group.backend.arn
+  target_group_frontend_arn = module.alb_target_group.aws_lb_target_group.front_end.arn
+  launch_template_id        = module.launch_template.aws_launch_template.dev_node_lt.id
 }
 
 # Networking
@@ -117,17 +128,19 @@ module "route_53_zone" {
 }
 
 module "route_53_record" {
-  source          = "./dns/route_53_record"
-  cert            = module.acm.cert
-  cert_validation = module.acm.cert_validation
-  kkm_zone_id     = module.route_53_zone.kkm_zone.zone_id
+  source            = "./dns/route_53_record"
+  alb_alias_name    = module.alb.alb.alb_dns_name
+  alb_alias_zone_id = module.alb.alb.alb_zone_id
+  cert              = module.acm.cert
+  dvo               = module.acm.cert.domain_validation_options
+  kkm_zone_id       = module.route_53_zone.kkm_zone.zone_id
 }
 
 # Certificates
 module "acm" {
-  source = "./certificate/acm"
+  source            = "./certificate/acm"
   kkm_root_A_record = module.route_53_record.kkm_root_A_record
-  kkm_www_A_record = module.route_53_record.kkm_www_A_record
+  kkm_www_A_record  = module.route_53_record.kkm_www_A_record
   cert_validation_1 = module.route_53_record.cert_validation_1
   cert_validation_2 = module.route_53_record.cert_validation_2
   kkm_zone_id       = module.route_53_zone.kkm_zone.zone_id

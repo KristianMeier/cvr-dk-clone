@@ -1,11 +1,11 @@
-variable kkm_root_A_record {
-    description = "The name of the root A record"
-    type        = string
+variable "kkm_root_A_record" {
+  description = "The name of the root A record"
+  type        = string
 }
 
-variable kkm_www_A_record {
-    description = "The name of the www A record"
-    type        = string
+variable "kkm_www_A_record" {
+  description = "The name of the www A record"
+  type        = string
 }
 
 variable "cert_validation_1" {

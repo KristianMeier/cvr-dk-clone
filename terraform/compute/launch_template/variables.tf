@@ -1,6 +1,20 @@
 variable "ami-id" {
   description = "AMI with git, docker and docker-compose installed"
   type        = string
-  default = "ami-08643f3d47b5e8eca"
-  
+  default     = "ami-08643f3d47b5e8eca"
+}
+
+variable "key_pair_name" {
+  description = "The name of the key pair to use for the EC2 instances"
+  type        = string
+}
+
+variable "security_group_id" {
+  description = "The security group id to use for the EC2 instances"
+  type        = string
+}
+
+variable "iam_instance_profile_name" {
+  description = "The IAM instance profile name to use for the EC2 instances"
+  type        = string
 }

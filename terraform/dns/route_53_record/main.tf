@@ -4,8 +4,8 @@ resource "aws_route53_record" "kkm_root_A_record" {
   type    = "A"
 
   alias {
-    name                   = aws_lb.alb.dns_name
-    zone_id                = aws_lb.alb.zone_id
+    name                   = var.alb_alias_name
+    zone_id                = var.alb_alias_zone_id
     evaluate_target_health = true
   }
 }
@@ -16,8 +16,8 @@ resource "aws_route53_record" "kkm_www_A_record" {
   type    = "A"
 
   alias {
-    name                   = aws_lb.alb.dns_name
-    zone_id                = aws_lb.alb.zone_id
+    name                   = var.alb_alias_name
+    zone_id                = var.alb_alias_zone_id
     evaluate_target_health = true
   }
 }
@@ -25,17 +25,17 @@ resource "aws_route53_record" "kkm_www_A_record" {
 # TODO: Refactor this to a for_each loop
 resource "aws_route53_record" "cert_validation_1" {
   zone_id = var.kkm_zone_id
-  name    = tolist(var.cert.domain_validation_options)[0].resource_record_name
-  type    = tolist(var.cert.domain_validation_options)[0].resource_record_type
-  records = [tolist(var.cert.domain_validation_options)[0].resource_record_value]
+  name    = tolist(var.dvo)[0].resource_record_name
+  type    = tolist(var.dvo)[0].resource_record_type
+  records = [tolist(var.dvo)[0].resource_record_value]
   ttl     = 60
 }
 
 # TODO: Refactor this to a for_each loop
 resource "aws_route53_record" "cert_validation_2" {
   zone_id = var.kkm_zone_id
-  name    = tolist(var.cert.domain_validation_options)[1].resource_record_name
-  type    = tolist(var.cert.domain_validation_options)[1].resource_record_type
-  records = [tolist(var.cert.domain_validation_options)[1].resource_record_value]
+  name    = tolist(var.dvo)[1].resource_record_name
+  type    = tolist(var.dvo)[1].resource_record_type
+  records = [tolist(var.dvo)[1].resource_record_value]
   ttl     = 60
 }
