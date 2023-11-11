@@ -15,8 +15,6 @@ terraform {
   }
 }
 
-# Process
-
 # Compute
 module "lambda" {
   source                    = "./compute/lambda"
@@ -25,22 +23,22 @@ module "lambda" {
 
 module "launch_template" {
   source                    = "./compute/launch_template"
-  key_pair_name             = module.key_pair.dev_key_pair.key_name
-  security_group_id         = module.security_group.mtc_sg.id
+  key_pair_name             = module.key_pair.key_pair_name
+  security_group_id         = module.security_group.security_group_id
   iam_instance_profile_name = module.dynamo_db.aws_iam_instance_profile.ec2_profile.name
-}
-
-module "placement_group" {
-  source = "./compute/placement_group"
 }
 
 module "asg" {
   source                    = "./compute/asg"
-  mtc_public_subnet_id      = module.subnet.mtc_public_subnet.id
-  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2.id
+  mtc_public_subnet_id      = module.subnet.mtc_public_subnet_id
+  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2_id
   target_group_backend_arn  = module.alb_target_group.aws_lb_target_group.backend.arn
   target_group_frontend_arn = module.alb_target_group.aws_lb_target_group.front_end.arn
   launch_template_id        = module.launch_template.aws_launch_template.dev_node_lt.id
+}
+
+module "placement_group" {
+  source = "./compute/placement_group"
 }
 
 # Networking
@@ -111,9 +109,9 @@ module "cloudwatch" {
 
 module "alb" {
   source = "./load_balancer/alb"
-    security_group_id        = module.security_group.aws_security_group.mtc_sg.id
-  mtc_public_subnet_id      = module.subnet.mtc_public_subnet.id
-  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2.id
+    security_group_id        = module.security_group.security_group_id
+  mtc_public_subnet_id      = module.subnet.mtc_public_subnet_id
+  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2_id
 }
 
 module "alb_listener" {

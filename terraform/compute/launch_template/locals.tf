@@ -1,4 +1,5 @@
 locals {
+  github_token = data.aws_ssm_parameter.github_token.value
   user_data_app = <<-EOF
     #!/bin/bash
     # Export variables
@@ -10,7 +11,7 @@ locals {
     cd /home/ec2-user
     mkdir repo && cd repo
     chmod -R 777 .
-    git clone https://${data.aws_ssm_parameter.github_token.value}@github.com/KristianMeier/cvr-dockerized.git .
+    git clone https://${github_token}@github.com/KristianMeier/cvr-dockerized.git .
     # Run app with docker-compose
     ENV=prod docker-compose up
   EOF

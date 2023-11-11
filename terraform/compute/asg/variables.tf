@@ -23,4 +23,10 @@ variable "launch_template_id" {
   type        = string
 }
 
+#TEMP
+variable "name" {
+  description = "Temp description"
+  type        = string
+}
+
     

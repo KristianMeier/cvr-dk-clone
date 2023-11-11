@@ -1,4 +1,4 @@
-output "mtc_security_group" {
+output "security_group_id" {
   description = "The security group for MTC"
-  value       = aws_security_group.mtc_sg
+  value       = aws_security_group.mtc_sg.id
 }

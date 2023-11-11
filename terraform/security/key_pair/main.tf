@@ -1,4 +1,5 @@
-output "dev_key_pair" {
-  description = "The key pair used for development nodes"
-  value       = aws_key_pair.dev_key_pair
+resource "aws_key_pair" "key_apir" {
+  key_name   = "dev_key_pair"
+  public_key = data.aws_ssm_parameter.public_key
+  
 }
