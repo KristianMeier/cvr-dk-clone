@@ -16,18 +16,17 @@ terraform {
 }
 
 # Process
-# aws_subnet.mtc_public_subnet.id
 
 # Compute
 module "lambda" {
   source                    = "./compute/lambda"
-  api_gateway_execution_arn = module.api_gateway.execution_arn
+  api_gateway_execution_arn = module.api_gateway.api_gatewau_execution_arn
 }
 
 module "launch_template" {
   source                    = "./compute/launch_template"
-  key_pair_name             = module.key_pair.aws_key_pair.dev_key_pair.key_name
-  security_group_id         = module.security_group.aws_security_group.mtc_sg.id
+  key_pair_name             = module.key_pair.dev_key_pair.key_name
+  security_group_id         = module.security_group.mtc_sg.id
   iam_instance_profile_name = module.dynamo_db.aws_iam_instance_profile.ec2_profile.name
 }
 
@@ -112,10 +111,17 @@ module "cloudwatch" {
 
 module "alb" {
   source = "./load_balancer/alb"
+    security_group_id        = module.security_group.aws_security_group.mtc_sg.id
+  mtc_public_subnet_id      = module.subnet.mtc_public_subnet.id
+  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2.id
 }
 
 module "alb_listener" {
   source = "./load_balancer/alb_listener"
+  alb_arn = module.alb.alb_arn
+  target_group_backend_arn  = module.alb_target_group.aws_lb_target_group.backend.arn
+  target_group_frontend_arn = module.alb_target_group.aws_lb_target_group.front_end.arn
+  cert_validation_arn       = module.acm.cert_validation_arn
 }
 
 module "alb_target_group" {
@@ -129,21 +135,18 @@ module "route_53_zone" {
 
 module "route_53_record" {
   source            = "./dns/route_53_record"
-  alb_alias_name    = module.alb.alb.alb_dns_name
-  alb_alias_zone_id = module.alb.alb.alb_zone_id
-  cert              = module.acm.cert
-  dvo               = module.acm.cert.domain_validation_options
-  kkm_zone_id       = module.route_53_zone.kkm_zone.zone_id
+  alb_alias_name    = module.alb.alb_alias_name
+  alb_alias_zone_id = module.alb.alb_alias_zone_id
+  cert_dvo              = module.acm.cert_dvo
+  kkm_zone_id       = module.route_53_zone.kkm_zone_id
 }
 
 # Certificates
 module "acm" {
   source            = "./certificate/acm"
-  kkm_root_A_record = module.route_53_record.kkm_root_A_record
-  kkm_www_A_record  = module.route_53_record.kkm_www_A_record
-  cert_validation_1 = module.route_53_record.cert_validation_1
-  cert_validation_2 = module.route_53_record.cert_validation_2
-  kkm_zone_id       = module.route_53_zone.kkm_zone.zone_id
+  cert_validation_1_fdqn = module.route_53_record.cert_validation_1_fdqn
+  cert_validation_2_fdqn = module.route_53_record.cert_validation_2_fdqn
+  kkm_zone_id       = module.route_53_zone.kkm_zone_id
 }
 
 

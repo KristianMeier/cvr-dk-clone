@@ -13,12 +13,7 @@ variable "kkm_zone_id" {
   type        = string
 }
 
-variable "cert" {
-  description = "The name of the cert"
-  type        = any
-}
-
-variable "dvo" {
+variable "cert_dvo" {
   description = "The name of the dvo"
   type        = any
 }

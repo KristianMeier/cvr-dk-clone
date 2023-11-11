@@ -2,8 +2,8 @@ resource "aws_lb" "alb" {
   name                       = "dev-alb"
   internal                   = false
   load_balancer_type         = "application"
-  security_groups            = [aws_security_group.mtc_sg.id]
+  security_groups            = [var.security_group_id]
   enable_deletion_protection = false
-  subnets                    = [aws_subnet.mtc_public_subnet.id, aws_subnet.mtc_public_subnet_2.id]
+  subnets                    = [var.mtc_public_subnet_id, var.mtc_public_subnet_2_id]
   enable_http2               = true
 }
