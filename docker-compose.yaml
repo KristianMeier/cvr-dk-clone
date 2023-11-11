@@ -1,18 +1,18 @@
 version: '3.8'
 services:
-  api:
-    build: ./api
-    container_name: api_c
+  backend:
+    build: ./backend
+    container_name: backend
     ports:
       - '4000:4000'
     volumes:
-      - ./api:/app
+      - ./backend:/app
       - /app/node_modules
     env_file:
-      - ./api/.env
+      - ./backend/.env
   frontend:
     build: ./frontend
-    container_name: frontend_c
+    container_name: frontend
     ports:
       - '80:3000'
     volumes:
@@ -25,3 +25,14 @@ services:
       - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
     stdin_open: true
     tty: true
+  webhook-listener:
+    build: ./deployment
+    container_name: webhook_listener
+    ports:
+      - '5000:5000'
+    volumes:
+      - ./backend:/path/to/backend # Adjust this to the correct path
+      - ./frontend:/path/to/frontend # Adjust this to the correct path
+      - /var/run/docker.sock:/var/run/docker.sock # For Docker control inside the container
+    environment:
+      - NODE_ENV=production
