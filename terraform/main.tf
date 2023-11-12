@@ -26,6 +26,8 @@ module "launch_template" {
   key_pair_name             = module.key_pair.key_pair_name
   security_group_id         = module.security_group.security_group_id
   iam_instance_profile_name = module.dynamo_db.dynamodb_iam_instance_profile_name
+  cloudfront_domain_name    = module.cloudfront_bucket.cloudfront_domain_name
+  gateway_api_url           = module.api_gateway.api_gateway_url
 }
 
 module "asg" {
@@ -60,7 +62,7 @@ module "route_table" {
   source              = "./networking/route_table"
   internet_gateway_id = module.internet_gateway.internet_gateway_id
   vpc_id              = module.vpc.vpc_id
-  public_subnet_id    = module.subnet.public_subnet_id
+  public_subnet_id    = module.subnet.mtc_public_subnet_id
 }
 
 module "security_group" {

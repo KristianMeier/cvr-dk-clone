@@ -18,3 +18,13 @@ variable "iam_instance_profile_name" {
   description = "The IAM instance profile name to use for the EC2 instances"
   type        = string
 }
+
+variable "cloudfront_domain_name" {
+  description = "The domain name of the CloudFront distribution"
+  type        = string
+}
+
+variable "gateway_api_url" {
+  description = "The URL of the API Gateway"
+  type        = string
+}

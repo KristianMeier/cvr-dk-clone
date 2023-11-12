@@ -17,8 +17,8 @@ data "aws_iam_policy_document" "vpc_flow_logs_s3_access_policy_doc" {
       "s3:ListBucket"
     ]
     resources = [
-      "${module.logs_bucket.s3_bucket_arn}",
-      "${module.logs_bucket.s3_bucket_arn}/*"
+      "${var.s3_bucket_arn}",
+      "${var.s3_bucket_arn}/*"
     ]
     effect = "Allow"
   }

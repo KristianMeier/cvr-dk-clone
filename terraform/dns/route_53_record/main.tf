@@ -1,5 +1,5 @@
 resource "aws_route53_record" "kkm_root_A_record" {
-  zone_id = aws_route53_zone.kkm_zone.zone_id
+  zone_id = var.kkm_zone_id
   name    = "kkm-terraform.com"
   type    = "A"
 
