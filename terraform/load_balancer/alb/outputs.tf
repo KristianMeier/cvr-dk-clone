@@ -1,6 +1,6 @@
 output "alb_arn" {
   description = "The application load balancer for development"
-  value       = aws_lb.alb
+  value       = aws_lb.alb.arn
 }
 
 output "alb_alias_name" {

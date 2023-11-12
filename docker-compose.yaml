@@ -1,5 +1,6 @@
 version: '3.8'
 services:
+  # Express.js backend
   backend:
     build: ./backend
     container_name: backend
@@ -10,6 +11,7 @@ services:
       - /app/node_modules
     env_file:
       - ./backend/.env
+  # React.js frontend
   frontend:
     build: ./frontend
     container_name: frontend
@@ -25,6 +27,7 @@ services:
       - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
     stdin_open: true
     tty: true
+  # Express.js webhook listener
   webhook-listener:
     build: ./deployment
     container_name: deployment
@@ -33,5 +36,5 @@ services:
     volumes:
       - ./backend:/app
       - ./frontend:/app
-      # For Docker control inside the container
       - /var/run/docker.sock:/var/run/docker.sock
+      - /app/node_modules

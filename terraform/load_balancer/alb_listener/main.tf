@@ -1,5 +1,5 @@
 resource "aws_lb_listener" "http_to_https_redirect" {
-  load_balancer_arn = aws_lb.alb.arn
+  load_balancer_arn = var.alb_arn
   port              = "80"
   protocol          = "HTTP"
 
@@ -14,7 +14,7 @@ resource "aws_lb_listener" "http_to_https_redirect" {
 }
 
 resource "aws_lb_listener" "backend_listener_4000" {
-  load_balancer_arn = aws_lb.alb.arn
+  load_balancer_arn = var.alb_arn
   port              = "4000"
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
@@ -27,7 +27,7 @@ resource "aws_lb_listener" "backend_listener_4000" {
 }
 
 resource "aws_lb_listener" "https_listener_443" {
-  load_balancer_arn = aws_lb.alb.arn
+  load_balancer_arn = var.alb_arn
   port              = "443"
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
