@@ -2,7 +2,7 @@ resource "aws_route_table" "public_rt" {
   vpc_id = var.vpc_id
 
   tags = {
-    Name = "dev-public-rt"
+    Name = "public-rt"
   }
 }
 

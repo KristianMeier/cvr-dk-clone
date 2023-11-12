@@ -1,9 +1,9 @@
 output "public_subnet_id" {
-  description = "The first public subnet in the MTC VPC"
+  description = "Public subnet id"
   value       = aws_subnet.public_subnet.id
 }
 
 output "public_subnet_2_id" {
-  description = "The second public subnet in the MTC VPC"
+  description = "Public subnet 2 id"
   value       = aws_subnet.public_subnet_2.id
 }

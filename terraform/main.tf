@@ -36,8 +36,8 @@ module "launch_template" {
 
 module "asg" {
   source                    = "./compute/asg"
-  public_subnet_id      = module.subnet.public_subnet_id
-  public_subnet_2_id    = module.subnet.public_subnet_2_id
+  public_subnet_id          = module.subnet.public_subnet_id
+  public_subnet_2_id        = module.subnet.public_subnet_2_id
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
   launch_template_id        = module.launch_template.launch_template_id
@@ -131,8 +131,8 @@ module "cloudwatch" {
 # Load balancers
 
 module "alb" {
-  source                 = "./load_balancer/alb"
-  security_group_id      = module.security_group.security_group_id
+  source             = "./load_balancer/alb"
+  security_group_id  = module.security_group.security_group_id
   public_subnet_id   = module.subnet.public_subnet_id
   public_subnet_2_id = module.subnet.public_subnet_2_id
 }

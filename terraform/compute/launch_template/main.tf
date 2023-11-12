@@ -1,6 +1,6 @@
 resource "aws_launch_template" "lt" {
   image_id               = var.ami-id
-  name_prefix            = "dev-node-lt"
+  name_prefix            = "launch-template"
   instance_type          = "t3.micro"
   key_name               = var.key_pair_name
   vpc_security_group_ids = [var.security_group_id]
@@ -14,7 +14,7 @@ resource "aws_launch_template" "lt" {
     resource_type = "instance"
 
     tags = {
-      Name = "dev-node-asg"
+      Name = "asg"
     }
   }
 }

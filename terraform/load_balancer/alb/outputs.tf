@@ -1,5 +1,5 @@
 output "alb_arn" {
-  description = "The application load balancer for development"
+  description = "The application load balancer ARN"
   value       = aws_lb.alb.arn
 }
 

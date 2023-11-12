@@ -15,7 +15,7 @@ resource "aws_autoscaling_policy" "scale_up" {
 }
 
 resource "aws_autoscaling_group" "asg" {
-  name                = "dev-asg"
+  name                = "asg"
   desired_capacity    = 1
   min_size            = 1
   max_size            = 2
