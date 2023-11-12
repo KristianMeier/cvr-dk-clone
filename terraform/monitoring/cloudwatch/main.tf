@@ -8,12 +8,12 @@ resource "aws_cloudwatch_metric_alarm" "dev_asg_high_cpu" {
   statistic                 = "Average"
   threshold                 = "85"
   alarm_description         = "Monitors high CPU usage for EC2 instances in the dev_node_asg Auto Scaling Group"
-  alarm_actions             = [aws_sns_topic.dev_cpu_alarm_topic.arn]
-  ok_actions                = [aws_sns_topic.dev_cpu_ok_topic.arn]
-  insufficient_data_actions = [aws_sns_topic.dev_cpu_insufficient_data_topic.arn]
+  alarm_actions             = [var.sns_topic_alarm_arn]
+  ok_actions                = [var.sns_cpu_ok_arn]
+  insufficient_data_actions = [var.sns_insufficient_data_arn]
 
   dimensions = {
-    AutoScalingGroupName = aws_autoscaling_group.dev_node_asg.name
+    AutoScalingGroupName = var.asg_name
   }
 }
 
@@ -29,10 +29,10 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   alarm_description   = "This metric triggers when CPU usage is above 70% for 10 minutes"
 
   dimensions = {
-    AutoScalingGroupName = aws_autoscaling_group.dev_node_asg.name
+    AutoScalingGroupName = var.asg_name
   }
 
-  alarm_actions = [aws_autoscaling_policy.dev_node_scale_up.arn]
+  alarm_actions = [var.asg_scale_up_policy_arn]
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_low" {
@@ -47,9 +47,9 @@ resource "aws_cloudwatch_metric_alarm" "cpu_low" {
   alarm_description   = "This metric triggers when CPU usage is below 40% for 10 minutes"
 
   dimensions = {
-    AutoScalingGroupName = aws_autoscaling_group.dev_node_asg.name
+    AutoScalingGroupName = var.asg_name
   }
 
-  alarm_actions = [aws_autoscaling_policy.dev_node_scale_down.arn]
+  alarm_actions = [var.asg_scale_down_policy_arn]
 }
   

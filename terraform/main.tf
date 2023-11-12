@@ -102,7 +102,13 @@ module "flow_logs" {
 }
 
 module "cloudwatch" {
-  source = "./monitoring/cloudwatch"
+  source                    = "./monitoring/cloudwatch"
+  sns_topic_alarm_arn       = module.sns.sns_topic_alarm_arn
+  sns_cpu_ok_arn            = module.sns.sns_cpu_ok_arn
+  sns_insufficient_data_arn = module.sns.sns_insufficient_data_arn
+  asg_name                  = module.asg.asg_name
+  asg_scale_up_policy_arn   = module.asg.asg_scale_up_policy_arn
+  asg_scale_down_policy_arn = module.asg.asg_scale_down_policy_arn
 }
 
 # Load balancers
@@ -124,6 +130,7 @@ module "alb_listener" {
 
 module "alb_target_group" {
   source = "./load_balancer/alb_target_group"
+  vpc_id = module.vpc.vpc_id
 }
 
 # DNS

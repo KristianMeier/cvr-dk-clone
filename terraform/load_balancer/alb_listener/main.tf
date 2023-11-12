@@ -18,11 +18,11 @@ resource "aws_lb_listener" "backend_listener_4000" {
   port              = "4000"
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
-  certificate_arn   = aws_acm_certificate_validation.cert_validation.certificate_arn
+  certificate_arn   = var.cert_validation_arn
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.backend.arn
+    target_group_arn = var.target_group_backend_arn
   }
 }
 
@@ -31,10 +31,10 @@ resource "aws_lb_listener" "https_listener_443" {
   port              = "443"
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-2016-08"
-  certificate_arn   = aws_acm_certificate_validation.cert_validation.certificate_arn
+  certificate_arn   = var.cert_validation_arn
 
   default_action {
     type             = "forward"
-    target_group_arn = aws_lb_target_group.front_end.arn
+    target_group_arn = var.target_group_frontend_arn
   }
 }
