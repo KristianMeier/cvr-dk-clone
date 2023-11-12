@@ -43,11 +43,13 @@ module "placement_group" {
 
 # Networking
 module "api_gateway" {
-  source = "./networking/api_gateway"
+  source     = "./networking/api_gateway"
+  lambda_arn = module.lambda.lambda_arn
 }
 
 module "internet_gateway" {
   source = "./networking/internet_gateway"
+  vpc_id = module.vpc.vpc_id
 }
 
 module "vpc" {
@@ -94,11 +96,14 @@ module "key_pair" {
 # Notifications
 module "sns" {
   source = "./notifications/sns"
+
 }
 
 # Monitoring
 module "flow_logs" {
-  source = "./monitoring/flow_logs"
+  source        = "./monitoring/flow_logs"
+  s3_bucket_arn = module.logs_bucket.s3_bucket_arn
+  vpc_id        = module.vpc.vpc_id
 }
 
 module "cloudwatch" {
