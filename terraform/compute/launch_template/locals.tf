@@ -1,5 +1,5 @@
 locals {
-  github_token = data.aws_ssm_parameter.github_token.value
+  github_token  = data.aws_ssm_parameter.github_token.value
   user_data_app = <<-EOF
     #!/bin/bash
     # Export variables

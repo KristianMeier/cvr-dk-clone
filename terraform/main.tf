@@ -108,15 +108,15 @@ module "cloudwatch" {
 # Load balancers
 
 module "alb" {
-  source = "./load_balancer/alb"
-    security_group_id        = module.security_group.security_group_id
-  mtc_public_subnet_id      = module.subnet.mtc_public_subnet_id
-  mtc_public_subnet_2_id    = module.subnet.mtc_public_subnet_2_id
+  source                 = "./load_balancer/alb"
+  security_group_id      = module.security_group.security_group_id
+  mtc_public_subnet_id   = module.subnet.mtc_public_subnet_id
+  mtc_public_subnet_2_id = module.subnet.mtc_public_subnet_2_id
 }
 
 module "alb_listener" {
-  source = "./load_balancer/alb_listener"
-  alb_arn = module.alb.alb_arn
+  source                    = "./load_balancer/alb_listener"
+  alb_arn                   = module.alb.alb_arn
   target_group_backend_arn  = module.alb_target_group.aws_lb_target_group.backend.arn
   target_group_frontend_arn = module.alb_target_group.aws_lb_target_group.front_end.arn
   cert_validation_arn       = module.acm.cert_validation_arn
@@ -135,16 +135,16 @@ module "route_53_record" {
   source            = "./dns/route_53_record"
   alb_alias_name    = module.alb.alb_alias_name
   alb_alias_zone_id = module.alb.alb_alias_zone_id
-  cert_dvo              = module.acm.cert_dvo
+  cert_dvo          = module.acm.cert_dvo
   kkm_zone_id       = module.route_53_zone.kkm_zone_id
 }
 
 # Certificates
 module "acm" {
-  source            = "./certificate/acm"
+  source                 = "./certificate/acm"
   cert_validation_1_fdqn = module.route_53_record.cert_validation_1_fdqn
   cert_validation_2_fdqn = module.route_53_record.cert_validation_2_fdqn
-  kkm_zone_id       = module.route_53_zone.kkm_zone_id
+  kkm_zone_id            = module.route_53_zone.kkm_zone_id
 }
 
 

@@ -3,9 +3,3 @@ variable "api_gateway_execution_arn" {
   type        = string
   default     = ""
 }
-
-### Temp
-variable "name" {
-  description = "Temp description"
-  type        = string
-}

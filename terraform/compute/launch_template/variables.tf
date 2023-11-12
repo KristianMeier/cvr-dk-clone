@@ -18,9 +18,3 @@ variable "iam_instance_profile_name" {
   description = "The IAM instance profile name to use for the EC2 instances"
   type        = string
 }
-
-## TEMP
-variable "name" {
-  description = "Temp description"
-  type        = string
-}
