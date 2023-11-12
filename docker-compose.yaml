@@ -1,6 +1,6 @@
 version: '3.8'
 services:
-  # Express.js backend
+  # Express.js backend w. DynamoDB
   backend:
     build: ./backend
     container_name: backend
@@ -11,7 +11,20 @@ services:
       - /app/node_modules
     env_file:
       - ./backend/.env
-  # React.js frontend
+
+  # Express.js webhook listening on Github events
+  deployment:
+    build: ./deployment
+    container_name: deployment
+    ports:
+      - '4001:4001'
+    volumes:
+      - ./backend:/app
+      - ./frontend:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /app/node_modules
+
+  # React.js frontend using the framework create-react-app
   frontend:
     build: ./frontend
     container_name: frontend
@@ -27,14 +40,3 @@ services:
       - REACT_APP_LAMBDA_ENDPOINT=${LAMBDA_ENDPOINT}
     stdin_open: true
     tty: true
-  # Express.js webhook listener
-  webhook-listener:
-    build: ./deployment
-    container_name: deployment
-    ports:
-      - '6000:6000'
-    volumes:
-      - ./backend:/app
-      - ./frontend:/app
-      - /var/run/docker.sock:/var/run/docker.sock
-      - /app/node_modules

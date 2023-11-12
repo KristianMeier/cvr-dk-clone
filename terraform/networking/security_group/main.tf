@@ -1,7 +1,7 @@
 resource "aws_security_group" "mtc_sg" {
   name        = "dev_sg"
   description = "dev security group"
-  vpc_id      = module.vpc.vpc_id
+  vpc_id      = var.vpc_id
 
   ingress {
     from_port   = 0

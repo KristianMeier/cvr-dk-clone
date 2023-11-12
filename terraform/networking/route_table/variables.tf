@@ -1,0 +1,14 @@
+variable "internet_gateway_id" {
+  description = "value of the internet gateway id"
+  type        = string
+}
+
+variable "vpc_id" {
+  description = "value of the vpc id"
+  type        = string
+}
+
+variable "public_subnet_id" {
+  description = "value of the public subnet id"
+  type        = string
+}

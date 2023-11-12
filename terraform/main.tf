@@ -57,15 +57,21 @@ module "vpc" {
 }
 
 module "route_table" {
-  source = "./networking/route_table"
+  source              = "./networking/route_table"
+  internet_gateway_id = module.internet_gateway.internet_gateway_id
+  vpc_id              = module.vpc.vpc_id
+  public_subnet_id    = module.subnet.public_subnet_id
 }
 
 module "security_group" {
   source = "./networking/security_group"
+  vpc_id = module.vpc.vpc_id
 }
 
 module "subnet" {
   source = "./networking/subnet"
+  vpc_id = module.vpc.vpc_id
+
 }
 
 # Storage
