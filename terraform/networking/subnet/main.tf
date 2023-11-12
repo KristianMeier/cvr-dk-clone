@@ -1,4 +1,4 @@
-resource "aws_subnet" "mtc_public_subnet" {
+resource "aws_subnet" "public_subnet" {
   vpc_id                  = var.vpc_id
   cidr_block              = "10.123.1.0/24"
   map_public_ip_on_launch = true
@@ -9,7 +9,7 @@ resource "aws_subnet" "mtc_public_subnet" {
   }
 }
 
-resource "aws_subnet" "mtc_public_subnet_2" {
+resource "aws_subnet" "public_subnet_2" {
   vpc_id                  = var.vpc_id
   cidr_block              = "10.123.2.0/24"
   map_public_ip_on_launch = true

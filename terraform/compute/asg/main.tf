@@ -1,25 +1,25 @@
-resource "aws_autoscaling_policy" "dev_node_scale_down" {
+resource "aws_autoscaling_policy" "scale_down" {
   name                   = "scale-down"
   scaling_adjustment     = -1
   adjustment_type        = "ChangeInCapacity"
   cooldown               = 300
-  autoscaling_group_name = aws_autoscaling_group.dev_node_asg.name
+  autoscaling_group_name = aws_autoscaling_group.asg.name
 }
 
-resource "aws_autoscaling_policy" "dev_node_scale_up" {
+resource "aws_autoscaling_policy" "scale_up" {
   name                   = "scale-up"
   scaling_adjustment     = 1
   adjustment_type        = "ChangeInCapacity"
   cooldown               = 300
-  autoscaling_group_name = aws_autoscaling_group.dev_node_asg.name
+  autoscaling_group_name = aws_autoscaling_group.asg.name
 }
 
-resource "aws_autoscaling_group" "dev_node_asg" {
+resource "aws_autoscaling_group" "asg" {
   name                = "dev-asg"
   desired_capacity    = 1
   min_size            = 1
   max_size            = 2
-  vpc_zone_identifier = [var.mtc_public_subnet_id, var.mtc_public_subnet_2_id]
+  vpc_zone_identifier = [var.public_subnet_id, var.public_subnet_2_id]
   target_group_arns   = [var.target_group_backend_arn, var.target_group_frontend_arn]
 
   health_check_type         = "ELB"

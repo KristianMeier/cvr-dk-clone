@@ -3,12 +3,12 @@ variable "security_group_id" {
   type        = string
 }
 
-variable "mtc_public_subnet_id" {
+variable "public_subnet_id" {
   description = "value of the public subnet id"
   type        = string
 }
 
-variable "mtc_public_subnet_2_id" {
+variable "public_subnet_2_id" {
   description = "value of the public subnet 2 id"
   type        = string
 }

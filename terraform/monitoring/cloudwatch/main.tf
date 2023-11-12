@@ -1,4 +1,4 @@
-resource "aws_cloudwatch_metric_alarm" "dev_asg_high_cpu" {
+resource "aws_cloudwatch_metric_alarm" "asg_high_cpu" {
   alarm_name                = "dev-asg-high-cpu"
   comparison_operator       = "GreaterThanThreshold"
   evaluation_periods        = "2"
