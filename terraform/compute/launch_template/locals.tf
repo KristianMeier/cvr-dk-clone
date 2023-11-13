@@ -14,7 +14,7 @@ locals {
     cd /home/ec2-user
     mkdir repo && cd repo
     chmod -R 777 .
-    git clone https://${local.github_token}@github.com/KristianMeier/cvr-dockerized.git .
+    git clone https://${local.github_token}@github.com/KristianMeier/cvr-dk-clone.git .
     # Run app with docker-compose
     ENV=prod docker-compose up
   EOF
