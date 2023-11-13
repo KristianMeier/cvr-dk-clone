@@ -26,6 +26,6 @@ locals {
     yum install -y httpd
     systemctl start httpd
     systemctl enable httpd
-    echo "<h1><a href="${local.gateway_api_url}/">Test Endpoint</a></h1>" > /var/www/html/index.html
+    echo "<h1>Dev - Test</h1>" > /var/www/html/index.html
     EOT
 }

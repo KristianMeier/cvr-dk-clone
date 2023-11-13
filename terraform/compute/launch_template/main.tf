@@ -14,7 +14,7 @@ resource "aws_launch_template" "lt" {
     resource_type = "instance"
 
     tags = {
-      Name = "${var.env_name}-asg"
+      Name = "${var.env_name}-lt"
     }
   }
 }

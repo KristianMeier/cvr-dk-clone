@@ -21,7 +21,7 @@ app.post('/webhook', (req, res) => {
       cd /home/ec2-user/repo &&
       export GIT_TOKEN=$(aws ssm get-parameter --name "github_token" --query "Parameter.Value" --output text) &&
       git pull https://${GIT_TOKEN}@github.com/KristianMeier/cvr-dk-clone.git &&
-      ENV=prod docker-compose up --build
+      docker-compose up --build
     `
 
     exec(updateScript, (err, stdout, stderr) => {

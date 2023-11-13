@@ -1,11 +1,11 @@
-output "hej" {
-  value = "hej"
+output "cloudfront_distribution_domain_name" {
+  value = module.cloudfront_bucket.cloudfront_domain_name
 }
 
-output "lambda_arn"{
-  value = module.lambda.lambda_arn
+output "api_url" {
+  value = "${module.api_gateway.api_gateway_url}/"
 }
 
-output "lambda_invoke_arn"{
-  value = module.lambda.lambda_invoke_arn
-} 
+output "eip_public_ip" {
+  value = module.ec2.eip_public_ip
+}
