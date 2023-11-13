@@ -9,6 +9,6 @@ variable "env_name" {
 }
 
 variable "lambda_invoke_arn" {
-    description = "The lambda invoke arn"
-    type        = string
+  description = "The lambda invoke arn"
+  type        = string
 }
