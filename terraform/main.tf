@@ -161,7 +161,7 @@ module "alb_listener" {
   alb_arn                   = module.alb.alb_arn
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
-  cert_validation_arn       = module.acm.cert_validation_arn
+  # cert_validation_arn       = module.acm.cert_validation_arn
 }
 
 module "alb_target_group" {

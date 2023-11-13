@@ -1,7 +1,7 @@
 variable "ami-id" {
-  description = "AMI with git, docker and docker-compose installed"
+  description = "AMI with amazon linux 2"
   type        = string
-  default     = "ami-08643f3d47b5e8eca"
+  default     = "ami-0b04706355ee837b1"
 }
 
 variable "key_pair_name" {
