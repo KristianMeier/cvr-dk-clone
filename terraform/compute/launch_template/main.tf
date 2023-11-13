@@ -4,7 +4,7 @@ resource "aws_launch_template" "lt" {
   instance_type          = var.instance_type
   key_name               = var.key_pair_name
   vpc_security_group_ids = [var.security_group_id]
-  user_data              = base64encode(local.user_data_test)
+  user_data              = base64encode(local.user_data_app)
 
   iam_instance_profile {
     name = var.iam_instance_profile_name

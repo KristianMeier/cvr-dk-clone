@@ -24,6 +24,7 @@ provider "aws" {
 module "ec2" {
   source             = "./compute/ec2"
   launch_template_id = module.launch_template.launch_template_id
+  public_subnet_id = module.subnet.public_subnet_id
 }
 module "lambda" {
   source                    = "./compute/lambda"
@@ -59,6 +60,7 @@ module "placement_group" {
 module "api_gateway" {
   source     = "./networking/api_gateway"
   lambda_arn = module.lambda.lambda_arn
+  lambda_invoke_arn = module.lambda.lambda_invoke_arn
   env_name   = var.env_name
 }
 

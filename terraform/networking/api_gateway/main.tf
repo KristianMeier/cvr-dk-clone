@@ -16,7 +16,7 @@ resource "aws_api_gateway_integration" "root_get_integration" {
   http_method             = aws_api_gateway_method.root_get.http_method
   integration_http_method = "POST"
   type                    = "AWS_PROXY"
-  uri                     = var.lambda_arn
+  uri                     = var.lambda_invoke_arn
 }
 
 resource "aws_api_gateway_deployment" "deployment" {
