@@ -28,3 +28,14 @@ variable "gateway_api_url" {
   description = "The URL of the API Gateway"
   type        = string
 }
+
+variable "env_name" {
+  description = "The name of the environment"
+  type        = string
+}
+
+variable "instance_type" {
+  description = "The type of EC2 instance to launch"
+  type        = string
+  default     = "t3.micro"
+}

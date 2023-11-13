@@ -20,6 +20,11 @@ provider "aws" {
 }
 
 # Compute
+
+module "ec2" {
+  source             = "./compute/ec2"
+  launch_template_id = module.launch_template.launch_template_id
+}
 module "lambda" {
   source                    = "./compute/lambda"
   api_gateway_execution_arn = module.api_gateway.api_gateway_execution_arn
@@ -32,6 +37,7 @@ module "launch_template" {
   iam_instance_profile_name = module.dynamo_db.dynamodb_iam_instance_profile_name
   cloudfront_domain_name    = module.cloudfront_bucket.cloudfront_domain_name
   gateway_api_url           = module.api_gateway.api_gateway_url
+  env_name                  = var.env_name
 }
 
 module "asg" {
@@ -41,25 +47,30 @@ module "asg" {
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
   launch_template_id        = module.launch_template.launch_template_id
+  env_name                  = var.env_name
 }
 
 module "placement_group" {
-  source = "./compute/placement_group"
+  source   = "./compute/placement_group"
+  env_name = var.env_name
 }
 
 # Networking
 module "api_gateway" {
   source     = "./networking/api_gateway"
   lambda_arn = module.lambda.lambda_arn
+  env_name   = var.env_name
 }
 
 module "internet_gateway" {
-  source = "./networking/internet_gateway"
-  vpc_id = module.vpc.vpc_id
+  source   = "./networking/internet_gateway"
+  vpc_id   = module.vpc.vpc_id
+  env_name = var.env_name
 }
 
 module "vpc" {
-  source = "./networking/vpc"
+  source   = "./networking/vpc"
+  env_name = var.env_name
 }
 
 module "route_table" {
@@ -67,6 +78,7 @@ module "route_table" {
   internet_gateway_id = module.internet_gateway.internet_gateway_id
   vpc_id              = module.vpc.vpc_id
   public_subnet_id    = module.subnet.public_subnet_id
+  env_name            = var.env_name
 }
 
 module "security_group" {
@@ -75,8 +87,9 @@ module "security_group" {
 }
 
 module "subnet" {
-  source = "./networking/subnet"
-  vpc_id = module.vpc.vpc_id
+  source   = "./networking/subnet"
+  vpc_id   = module.vpc.vpc_id
+  env_name = var.env_name
 
 }
 
@@ -101,14 +114,15 @@ module "dynamo_db" {
 
 # Security
 module "key_pair" {
-  source = "./security/key_pair"
+  source   = "./security/key_pair"
+  env_name = var.env_name
 }
 
 
 # Notifications
 module "sns" {
-  source = "./notifications/sns"
-
+  source   = "./notifications/sns"
+  env_name = var.env_name
 }
 
 # Monitoring
@@ -116,6 +130,7 @@ module "flow_logs" {
   source        = "./monitoring/flow_logs"
   s3_bucket_arn = module.logs_bucket.s3_bucket_arn
   vpc_id        = module.vpc.vpc_id
+  env_name      = var.env_name
 }
 
 module "cloudwatch" {
@@ -126,6 +141,7 @@ module "cloudwatch" {
   asg_name                  = module.asg.asg_name
   asg_scale_up_policy_arn   = module.asg.asg_scale_up_policy_arn
   asg_scale_down_policy_arn = module.asg.asg_scale_down_policy_arn
+  env_name                  = var.env_name
 }
 
 # Load balancers
@@ -135,6 +151,7 @@ module "alb" {
   security_group_id  = module.security_group.security_group_id
   public_subnet_id   = module.subnet.public_subnet_id
   public_subnet_2_id = module.subnet.public_subnet_2_id
+  env_name           = var.env_name
 }
 
 module "alb_listener" {
@@ -146,8 +163,9 @@ module "alb_listener" {
 }
 
 module "alb_target_group" {
-  source = "./load_balancer/alb_target_group"
-  vpc_id = module.vpc.vpc_id
+  source   = "./load_balancer/alb_target_group"
+  vpc_id   = module.vpc.vpc_id
+  env_name = var.env_name
 }
 
 # DNS

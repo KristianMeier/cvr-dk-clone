@@ -1,5 +1,5 @@
 resource "aws_cloudwatch_metric_alarm" "asg_high_cpu" {
-  alarm_name                = "asg-high-cpu"
+  alarm_name                = "${var.env_name}-asg-high-cpu"
   comparison_operator       = "GreaterThanThreshold"
   evaluation_periods        = "2"
   metric_name               = "CPUUtilization"
@@ -18,7 +18,7 @@ resource "aws_cloudwatch_metric_alarm" "asg_high_cpu" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_high" {
-  alarm_name          = "cpu-usage-high"
+  alarm_name          = "${var.env_name}-cpu-usage-high"
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
   metric_name         = "CPUUtilization"
@@ -36,7 +36,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
 }
 
 resource "aws_cloudwatch_metric_alarm" "cpu_low" {
-  alarm_name          = "cpu-usage-low"
+  alarm_name          = "${var.env_name}-cpu-usage-low"
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "2"
   metric_name         = "CPUUtilization"

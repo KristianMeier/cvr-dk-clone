@@ -23,3 +23,19 @@ variable "launch_template_id" {
   type        = string
 }
 
+variable "env_name" {
+  description = "The name of the environment"
+  type        = string
+}
+
+variable "adjustment_type" {
+  description = "The type of adjustment"
+  type        = string
+  default     = "ChangeInCapacity"
+}
+
+variable "cooldown" {
+  description = "The amount of time, in seconds, after a scaling activity completes before another scaling activity can start"
+  type        = number
+  default     = 300
+}

@@ -1,5 +1,5 @@
 resource "aws_lb" "alb" {
-  name                       = "alb"
+  name                       = "${var.env_name}-alb"
   internal                   = false
   load_balancer_type         = "application"
   security_groups            = [var.security_group_id]

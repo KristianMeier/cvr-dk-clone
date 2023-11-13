@@ -1,4 +1,4 @@
 resource "aws_placement_group" "spread_pg" {
-  name     = "my-spread-placement-group"
+  name     = "${var.env_name}-spread-placement-group"
   strategy = "spread"
 }

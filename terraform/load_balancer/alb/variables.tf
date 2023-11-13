@@ -12,3 +12,9 @@ variable "public_subnet_2_id" {
   description = "value of the public subnet 2 id"
   type        = string
 }
+
+variable "env_name" {
+  description = "The name of the environment"
+  type        = string
+
+}

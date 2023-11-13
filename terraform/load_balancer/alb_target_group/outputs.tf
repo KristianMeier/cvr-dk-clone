@@ -4,6 +4,6 @@ output "target_group_backend_arn" {
 }
 
 output "target_group_frontend_arn" {
-  value       = aws_lb_target_group.front_end.arn
+  value       = aws_lb_target_group.frontend.arn
   description = "value of the frontend target group arn"
 }

@@ -1,5 +1,5 @@
 resource "aws_api_gateway_rest_api" "api" {
-  name        = "CvrTitleAPI"
+  name        = "${var.env_name}-CvrTitleAPI"
   description = "API for fetching cvr.dk title"
 }
 
@@ -22,5 +22,5 @@ resource "aws_api_gateway_integration" "root_get_integration" {
 resource "aws_api_gateway_deployment" "deployment" {
   depends_on  = [aws_api_gateway_integration.root_get_integration]
   rest_api_id = aws_api_gateway_rest_api.api.id
-  stage_name  = "test"
+  stage_name  = var.env_name
 }

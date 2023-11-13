@@ -9,3 +9,9 @@ variable "flow_logs_bucket" {
   type        = string
   default     = "kkm-terraform-logs-bucket"
 }
+
+variable "env_name" {
+  description = "The name of the dev environment"
+  type        = string
+  default     = "dev"
+}

@@ -27,3 +27,8 @@ variable "asg_scale_down_policy_arn" {
   description = "value of the asg scale down policy arn"
   type        = string
 }
+
+variable "env_name" {
+  description = "The name of the environment"
+  type        = string
+}

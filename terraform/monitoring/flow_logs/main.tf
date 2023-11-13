@@ -21,4 +21,8 @@ resource "aws_flow_log" "vpc_all_traffic_flow_log" {
   iam_role_arn         = aws_iam_role.vpc_flow_logs_role.arn
 
   depends_on = [aws_iam_role_policy_attachment.vpc_flow_logs_policy_attach]
+
+  tags = {
+    Name = "${var.env_name}-VPCFlowLogs"
+  }
 }
