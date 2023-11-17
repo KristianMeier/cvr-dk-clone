@@ -1,5 +1,5 @@
 resource "aws_launch_template" "lt" {
-  image_id               = var.ami-id
+  image_id               = var.launch_template_ami_id
   name_prefix            = "launch-template"
   instance_type          = var.instance_type
   key_name               = var.key_pair_name
@@ -18,7 +18,7 @@ resource "aws_launch_template" "lt" {
     resource_type = "instance"
 
     tags = {
-      Name = "${var.domain_name}-lt-${var.resource_type}"
+      Name = var.launch_template_name
     }
   }
 }

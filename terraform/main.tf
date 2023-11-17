@@ -19,6 +19,15 @@ provider "aws" {
   region = "eu-north-1"
 }
 
+### SHARED RESOURCES
+
+
+### PROD RESOURCES
+
+
+### DEV RESOURCES
+
+
 # Compute
 
 module "ec2" {
@@ -27,12 +36,16 @@ module "ec2" {
   public_subnet_id   = module.subnet.public_subnet_id
   security_group_id  = module.security_group.security_group_id
   resource_type      = var.dev_resource
+  instance_name      = "instance-${var.dev_resource}"
+  instance_eip_name  = "instance-eip-${var.dev_resource}"
 
 }
 module "lambda" {
   source                    = "./compute/lambda"
   api_gateway_execution_arn = module.api_gateway.api_gateway_execution_arn
   resource_type             = var.shared_resource
+  lambda_role               = "cvr-dk-lambda-role-${var.shared_resource}"
+  lambda_function_name      = "cvr-dk-lambda-function-${var.shared_resource}"
 }
 
 module "launch_template" {
@@ -44,7 +57,8 @@ module "launch_template" {
   gateway_api_url           = module.api_gateway.api_gateway_url
   resource_type             = var.shared_resource
   placement_group_name      = module.placement_group.spread_placement_group_name
-  domain_name               = var.domain_name
+launch_template_ami_id = var.launch_template_ami_id
+launch_template_name = var.launch_template_name
 }
 
 module "asg" {
@@ -54,12 +68,14 @@ module "asg" {
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
   launch_template_id        = module.launch_template.launch_template_id
-  resource_type             = var.prod_resource
+  scale_up_policy_name      = "scale-up-policy-${var.prod_resource}"
+  scale_down_policy_name    = "scale-down-policy-${var.prod_resource}"
+  auto_scaling_group_name   = "auto-scaling-group-${var.prod_resource}"
 }
 
 module "placement_group" {
-  source   = "./compute/placement_group"
-  env_name = var.env_name
+  source        = "./compute/placement_group"
+  resource_type = var.shared_resource
 }
 
 # Networking
@@ -67,18 +83,15 @@ module "api_gateway" {
   source            = "./networking/api_gateway"
   lambda_arn        = module.lambda.lambda_arn
   lambda_invoke_arn = module.lambda.lambda_invoke_arn
-  env_name          = var.env_name
 }
 
 module "internet_gateway" {
-  source   = "./networking/internet_gateway"
-  vpc_id   = module.vpc.vpc_id
-  env_name = var.env_name
+  source = "./networking/internet_gateway"
+  vpc_id = module.vpc.vpc_id
 }
 
 module "vpc" {
-  source   = "./networking/vpc"
-  env_name = var.env_name
+  source = "./networking/vpc"
 }
 
 module "route_table" {
@@ -86,7 +99,7 @@ module "route_table" {
   internet_gateway_id = module.internet_gateway.internet_gateway_id
   vpc_id              = module.vpc.vpc_id
   public_subnet_id    = module.subnet.public_subnet_id
-  env_name            = var.env_name
+
 }
 
 module "security_group" {
@@ -95,9 +108,8 @@ module "security_group" {
 }
 
 module "subnet" {
-  source   = "./networking/subnet"
-  vpc_id   = module.vpc.vpc_id
-  env_name = var.env_name
+  source = "./networking/subnet"
+  vpc_id = module.vpc.vpc_id
 
 }
 
@@ -122,15 +134,13 @@ module "dynamo_db" {
 
 # Security
 module "key_pair" {
-  source   = "./security/key_pair"
-  env_name = var.env_name
+  source = "./security/key_pair"
 }
 
 
 # Notifications
 module "sns" {
-  source   = "./notifications/sns"
-  env_name = var.env_name
+  source = "./notifications/sns"
 }
 
 # Monitoring
@@ -138,7 +148,6 @@ module "flow_logs" {
   source        = "./monitoring/flow_logs"
   s3_bucket_arn = module.logs_bucket.s3_bucket_arn
   vpc_id        = module.vpc.vpc_id
-  env_name      = var.env_name
 }
 
 module "cloudwatch" {
@@ -149,9 +158,8 @@ module "cloudwatch" {
   asg_name                  = module.asg.asg_name
   asg_scale_up_policy_arn   = module.asg.asg_scale_up_policy_arn
   asg_scale_down_policy_arn = module.asg.asg_scale_down_policy_arn
-  env_name                  = var.env_name
+  resource_type             = var.prod_resource
 }
-
 # Load balancers
 
 module "alb" {
@@ -159,7 +167,7 @@ module "alb" {
   security_group_id  = module.security_group.security_group_id
   public_subnet_id   = module.subnet.public_subnet_id
   public_subnet_2_id = module.subnet.public_subnet_2_id
-  env_name           = var.env_name
+  resource_type      = var.prod_resource
 }
 
 module "alb_listener" {
@@ -171,9 +179,8 @@ module "alb_listener" {
 }
 
 module "alb_target_group" {
-  source   = "./load_balancer/alb_target_group"
-  vpc_id   = module.vpc.vpc_id
-  env_name = var.env_name
+  source = "./load_balancer/alb_target_group"
+  vpc_id = module.vpc.vpc_id
 }
 
 # DNS
@@ -196,11 +203,5 @@ module "acm" {
   cert_validation_2_fdqn = module.route_53_record.cert_validation_2_fdqn
   kkm_zone_id            = module.route_53_zone.kkm_zone_id
   domain_name            = var.domain_name
+  acm_certificate_name   = "${var.domain_name}-cert-${var.prod_resource}"
 }
-
-
-
-
-
-
-

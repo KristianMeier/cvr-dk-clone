@@ -1,5 +1,5 @@
 resource "aws_iam_role" "lambda_role" {
-  name               = "cvrDkTitleLambdaRole"
+  name               = var.lambda_role
   assume_role_policy = data.aws_iam_policy_document.lambda_assume_role_policy_doc.json
 }
 
@@ -9,7 +9,7 @@ resource "aws_iam_role_policy_attachment" "lambda_logs" {
 }
 
 resource "aws_lambda_function" "cvr_dk" {
-  function_name = "cvrDkTitleFunction"
+  function_name = var.lambda_function_name
   handler       = "index.handler"
   runtime       = "nodejs18.x"
   role          = aws_iam_role.lambda_role.arn

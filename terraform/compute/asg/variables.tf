@@ -23,19 +23,17 @@ variable "launch_template_id" {
   type        = string
 }
 
-variable "resource_type" {
-  description = "value of the resource type"
+variable "scale_up_policy_name" {
+  description = "The name of the scale up policy"
   type        = string
 }
 
-variable "adjustment_type" {
-  description = "The type of adjustment"
+variable "scale_down_policy_name" {
+  description = "The name of the scale down policy"
   type        = string
-  default     = "ChangeInCapacity"
 }
 
-variable "cooldown" {
-  description = "The amount of time, in seconds, after a scaling activity completes before another scaling activity can start"
-  type        = number
-  default     = 300
+variable "auto_scaling_group_name" {
+  description = "The name of the auto scaling group"
+  type        = string
 }

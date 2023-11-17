@@ -33,3 +33,15 @@ variable "domain_name" {
   type        = string
   default     = "kkm-terraform.com"
 }
+
+variable "launch_template_name" {
+  description = "The name of the launch template"
+  type        = string
+  default     = "${var.domain_name}-launch-template-${var.shared_resource}"
+}
+
+variable "launch_template_ami_id" {
+  description = "AMI with amazon linux 2"
+  type        = string
+  default ="ami-0b04706355ee837b1"
+}

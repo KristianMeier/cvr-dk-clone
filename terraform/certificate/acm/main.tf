@@ -4,7 +4,7 @@ resource "aws_acm_certificate" "cert" {
   subject_alternative_names = ["www.${var.domain_name}"]
 
   tags = {
-    Name = "${var.domain_name}-cert-${var.resource_type}"
+    Name = var.acm_certificate_name
   }
 
   lifecycle {

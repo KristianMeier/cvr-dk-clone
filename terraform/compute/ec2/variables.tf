@@ -13,15 +13,17 @@ variable "security_group_id" {
   type        = string
 }
 
-variable "dev_instance_tag_name" {
+variable "instance_name" {
   description = "value of the dev instance tag name"
   type        = string
-  default     = "dev-instance"
 }
 
-variable "dev_instance_eip_tag_name" {
+variable "instance_eip_name" {
   description = "value of the dev instance tag name"
   type        = string
-  default     = "dev-instance-eip"
+}
 
+variable "resource_type" {
+  description = "value of the resource type"
+  type        = string
 }

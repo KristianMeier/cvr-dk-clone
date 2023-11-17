@@ -1,9 +1,3 @@
-variable "ami-id" {
-  description = "AMI with amazon linux 2"
-  type        = string
-  default     = "ami-0b04706355ee837b1"
-}
-
 variable "key_pair_name" {
   description = "The name of the key pair to use for the EC2 instances"
   type        = string
@@ -45,8 +39,12 @@ variable "instance_type" {
   default     = "t3.micro"
 }
 
-variable "domain_name" {
-  description = "The name of the domain"
+variable "launch_template_name" {
+  description = "The name of the launch template"
   type        = string
-  default     = "kkm-terraform.com"
 }
+variable "launch_template_ami_id" {
+  description = "AMI with amazon linux 2"
+  type        = string
+}
+

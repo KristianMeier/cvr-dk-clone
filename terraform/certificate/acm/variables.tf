@@ -18,7 +18,7 @@ variable "domain_name" {
   type        = string
 }
 
-variable "resource_type" {
-  description = "The type of resource to create"
+variable "acm_certificate_name" {
   type        = string
+  description = "value of the acm certificate name"
 }
