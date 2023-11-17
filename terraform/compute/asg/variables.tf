@@ -23,8 +23,8 @@ variable "launch_template_id" {
   type        = string
 }
 
-variable "env_name" {
-  description = "The name of the environment"
+variable "resource_type" {
+  description = "value of the resource type"
   type        = string
 }
 

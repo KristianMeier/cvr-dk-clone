@@ -26,11 +26,13 @@ module "ec2" {
   launch_template_id = module.launch_template.launch_template_id
   public_subnet_id   = module.subnet.public_subnet_id
   security_group_id  = module.security_group.security_group_id
+  resource_type      = var.dev_resource
 
 }
 module "lambda" {
   source                    = "./compute/lambda"
   api_gateway_execution_arn = module.api_gateway.api_gateway_execution_arn
+  resource_type             = var.shared_resource
 }
 
 module "launch_template" {
@@ -40,7 +42,9 @@ module "launch_template" {
   iam_instance_profile_name = module.dynamo_db.dynamodb_iam_instance_profile_name
   cloudfront_domain_name    = module.cloudfront_bucket.cloudfront_domain_name
   gateway_api_url           = module.api_gateway.api_gateway_url
-  env_name                  = var.env_name
+  resource_type             = var.shared_resource
+  placement_group_name      = module.placement_group.spread_placement_group_name
+  domain_name               = var.domain_name
 }
 
 module "asg" {
@@ -50,7 +54,7 @@ module "asg" {
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
   launch_template_id        = module.launch_template.launch_template_id
-  env_name                  = var.env_name
+  resource_type             = var.prod_resource
 }
 
 module "placement_group" {
@@ -163,7 +167,7 @@ module "alb_listener" {
   alb_arn                   = module.alb.alb_arn
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
-  # cert_validation_arn       = module.acm.cert_validation_arn
+  cert_validation_arn       = module.acm.cert_validation_arn
 }
 
 module "alb_target_group" {
@@ -191,6 +195,7 @@ module "acm" {
   cert_validation_1_fdqn = module.route_53_record.cert_validation_1_fdqn
   cert_validation_2_fdqn = module.route_53_record.cert_validation_2_fdqn
   kkm_zone_id            = module.route_53_zone.kkm_zone_id
+  domain_name            = var.domain_name
 }
 
 

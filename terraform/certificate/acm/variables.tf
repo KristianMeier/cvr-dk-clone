@@ -12,3 +12,13 @@ variable "kkm_zone_id" {
   description = "The name of the zone"
   type        = string
 }
+
+variable "domain_name" {
+  description = "The name of the domain"
+  type        = string
+}
+
+variable "resource_type" {
+  description = "The type of resource to create"
+  type        = string
+}

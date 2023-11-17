@@ -7,7 +7,7 @@ resource "aws_instance" "dev_instance" {
   }
 
   tags = {
-    Name = "dev-instance"
+    Name = var.dev_instance_tag_name
   }
 }
 
@@ -15,6 +15,6 @@ resource "aws_eip" "eip" {
   instance = aws_instance.dev_instance.id
 
   tags = {
-    Name = "dev-instance-eip"
+    Name = var.dev_instance_eip_tag_name
   }
 }

@@ -11,5 +11,17 @@ variable "public_subnet_id" {
 variable "security_group_id" {
   description = "value of the security group id"
   type        = string
+}
+
+variable "dev_instance_tag_name" {
+  description = "value of the dev instance tag name"
+  type        = string
+  default     = "dev-instance"
+}
+
+variable "dev_instance_eip_tag_name" {
+  description = "value of the dev instance tag name"
+  type        = string
+  default     = "dev-instance-eip"
 
 }

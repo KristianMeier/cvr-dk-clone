@@ -15,7 +15,7 @@ variable "target_group_frontend_arn" {
   type        = string
 }
 
-# variable "cert_validation_arn" {
-#   description = "value of the cert validation arn"
-#   type        = string
-# }
+variable "cert_validation_arn" {
+  description = "value of the cert validation arn"
+  type        = string
+}

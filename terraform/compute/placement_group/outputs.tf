@@ -1,4 +1,4 @@
-output "spread_placement_group" {
+output "spread_placement_group_name" {
   description = "The spread placement group"
-  value       = aws_placement_group.spread_pg
+  value       = aws_placement_group.spread_pg.name
 }

@@ -1,5 +1,5 @@
 resource "aws_autoscaling_policy" "scale_down" {
-  name                   = "${var.env_name}-scale-down-policy"
+  name                   = "scale-down-policy-${var.resource_type}"
   scaling_adjustment     = -1
   adjustment_type        = var.adjustment_type
   cooldown               = var.cooldown
@@ -7,15 +7,14 @@ resource "aws_autoscaling_policy" "scale_down" {
 }
 
 resource "aws_autoscaling_policy" "scale_up" {
-  name                   = "${var.env_name}-scale-up-policy"
+  name                   = "scale-up-policy-${var.resource_type}"
   scaling_adjustment     = 1
   adjustment_type        = var.adjustment_type
   cooldown               = var.cooldown
   autoscaling_group_name = aws_autoscaling_group.asg.name
 }
-
 resource "aws_autoscaling_group" "asg" {
-  name                = "${var.env_name}-asg"
+  name                = "asg-${var.resource_type}"
   desired_capacity    = 1
   min_size            = 1
   max_size            = 2
@@ -31,3 +30,6 @@ resource "aws_autoscaling_group" "asg" {
     version = "$Latest"
   }
 }
+
+
+
