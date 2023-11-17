@@ -5,7 +5,7 @@ export const DataFromLambda = () => {
   const { apiData, loading, error } = useFetch(LAMBDA_ENDPOINT_DATA)
 
   if (loading) return <p>Loading</p>
-  if (error) return <p>No access data from Lambda.</p>
+  if (error) return <p>This is data from lambda.</p>
 
   return (
     <div className="data-from-lambda">
