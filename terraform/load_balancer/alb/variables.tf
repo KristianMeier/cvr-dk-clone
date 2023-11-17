@@ -13,8 +13,7 @@ variable "public_subnet_2_id" {
   type        = string
 }
 
-variable "env_name" {
-  description = "The name of the environment"
+variable "alb_name" {
+  description = "The name of the alb"
   type        = string
-
 }

@@ -43,5 +43,5 @@ variable "launch_template_name" {
 variable "launch_template_ami_id" {
   description = "AMI with amazon linux 2"
   type        = string
-  default ="ami-0b04706355ee837b1"
+  default     = "ami-0b04706355ee837b1"
 }

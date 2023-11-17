@@ -1,6 +1,5 @@
 resource "aws_launch_template" "lt" {
   image_id               = var.launch_template_ami_id
-  name_prefix            = "launch-template"
   instance_type          = var.instance_type
   key_name               = var.key_pair_name
   vpc_security_group_ids = [var.security_group_id]

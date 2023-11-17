@@ -57,8 +57,8 @@ module "launch_template" {
   gateway_api_url           = module.api_gateway.api_gateway_url
   resource_type             = var.shared_resource
   placement_group_name      = module.placement_group.spread_placement_group_name
-launch_template_ami_id = var.launch_template_ami_id
-launch_template_name = var.launch_template_name
+  launch_template_ami_id    = var.launch_template_ami_id
+  launch_template_name      = var.launch_template_name
 }
 
 module "asg" {
@@ -74,8 +74,8 @@ module "asg" {
 }
 
 module "placement_group" {
-  source        = "./compute/placement_group"
-  resource_type = var.shared_resource
+  source               = "./compute/placement_group"
+  placement_group_name = "placement-group-${var.shared_resource}"
 }
 
 # Networking
@@ -130,6 +130,10 @@ module "logs_bucket" {
 # Databases
 module "dynamo_db" {
   source = "./database/dynamo_db"
+  dynamodb_table_name = "cvr_table"
+  dynamodb_policy_name = "dynamo-db-access-policy"
+  ec2_dynamodb_role_name = "ec2-dynamodb-access-role"
+  ec2_dynamodb_profile_name = "ec2_dynamodb_profile"
 }
 
 # Security
@@ -167,7 +171,7 @@ module "alb" {
   security_group_id  = module.security_group.security_group_id
   public_subnet_id   = module.subnet.public_subnet_id
   public_subnet_2_id = module.subnet.public_subnet_2_id
-  resource_type      = var.prod_resource
+  alb_name           = "alb-${var.prod_resource}"
 }
 
 module "alb_listener" {
@@ -186,6 +190,7 @@ module "alb_target_group" {
 # DNS
 module "route_53_zone" {
   source = "./dns/route_53_zone"
+  domain_name = var.domain_name
 }
 
 module "route_53_record" {
@@ -194,6 +199,7 @@ module "route_53_record" {
   alb_alias_zone_id = module.alb.alb_alias_zone_id
   cert_dvo          = module.acm.cert_dvo
   kkm_zone_id       = module.route_53_zone.kkm_zone_id
+  domain_name       = var.domain_name
 }
 
 # Certificates

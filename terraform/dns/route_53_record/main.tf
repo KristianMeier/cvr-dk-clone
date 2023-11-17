@@ -1,6 +1,6 @@
 resource "aws_route53_record" "kkm_root_A_record" {
   zone_id = var.kkm_zone_id
-  name    = "kkm-terraform.com"
+  name    = var.domain_name
   type    = "A"
 
   alias {
@@ -12,7 +12,7 @@ resource "aws_route53_record" "kkm_root_A_record" {
 
 resource "aws_route53_record" "kkm_www_A_record" {
   zone_id = var.kkm_zone_id
-  name    = "www.kkm-terraform.com"
+  name    = "www.${var.domain_name}"
   type    = "A"
 
   alias {
