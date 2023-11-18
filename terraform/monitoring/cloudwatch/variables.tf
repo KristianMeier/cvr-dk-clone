@@ -28,7 +28,9 @@ variable "asg_scale_down_policy_arn" {
   type        = string
 }
 
-variable "env_name" {
-  description = "The name of the environment"
+variable "asg_high_cpu" {
+  description = "value of the asg high cpu"
   type        = string
 }
+
+

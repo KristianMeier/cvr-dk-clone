@@ -16,8 +16,8 @@ resource "aws_iam_role" "ec2_dynamodb_role" {
 }
 
 resource "aws_iam_policy" "dynamodb_policy" {
-  name        = var.dynamodb_policy_name
-  policy      = data.aws_iam_policy_document.dynamodb_policy_doc.json
+  name   = var.dynamodb_policy_name
+  policy = data.aws_iam_policy_document.dynamodb_policy_doc.json
 }
 
 resource "aws_iam_role_policy_attachment" "dynamodb_attachment" {

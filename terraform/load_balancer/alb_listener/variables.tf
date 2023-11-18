@@ -19,3 +19,18 @@ variable "cert_validation_arn" {
   description = "value of the cert validation arn"
   type        = string
 }
+
+variable "http_redicrect_listener_name" {
+  description = "value of the http redirect listener name"
+  type        = string
+}
+
+variable "backend_listerner_4000_name" {
+  description = "value of the backend listener 4000 name"
+  type        = string
+}
+
+variable "https_listener_443_name" {
+  description = "value of the https listener 443 name"
+  type        = string
+}

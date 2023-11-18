@@ -3,7 +3,12 @@ variable "vpc_id" {
   type        = string
 }
 
-variable "env_name" {
-  description = "The name of the environment"
+variable "frontend_target_group_name" {
+  description = "The name of the frontend target group"
+  type        = string
+}
+
+variable "backend_target_group_name" {
+  description = "The name of the backend target group"
   type        = string
 }

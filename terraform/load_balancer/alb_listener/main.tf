@@ -11,6 +11,10 @@ resource "aws_lb_listener" "http_to_https_redirect" {
       status_code = "HTTP_301"
     }
   }
+
+  tags = {
+    Name = var.http_redicrect_listener_name
+  }
 }
 
 resource "aws_lb_listener" "backend_listener_4000" {
@@ -24,6 +28,10 @@ resource "aws_lb_listener" "backend_listener_4000" {
     type             = "forward"
     target_group_arn = var.target_group_backend_arn
   }
+
+  tags = {
+    Name = var.backend_listerner_4000_name
+  }
 }
 
 resource "aws_lb_listener" "https_listener_443" {
@@ -36,5 +44,9 @@ resource "aws_lb_listener" "https_listener_443" {
   default_action {
     type             = "forward"
     target_group_arn = var.target_group_frontend_arn
+  }
+
+  tags = {
+    Name = var.https_listener_443_name
   }
 }

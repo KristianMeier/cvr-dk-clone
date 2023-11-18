@@ -129,10 +129,10 @@ module "logs_bucket" {
 
 # Databases
 module "dynamo_db" {
-  source = "./database/dynamo_db"
-  dynamodb_table_name = "cvr_table"
-  dynamodb_policy_name = "dynamo-db-access-policy"
-  ec2_dynamodb_role_name = "ec2-dynamodb-access-role"
+  source                    = "./database/dynamo_db"
+  dynamodb_table_name       = "cvr_table"
+  dynamodb_policy_name      = "dynamo-db-access-policy"
+  ec2_dynamodb_role_name    = "ec2-dynamodb-access-role"
   ec2_dynamodb_profile_name = "ec2_dynamodb_profile"
 }
 
@@ -175,21 +175,26 @@ module "alb" {
 }
 
 module "alb_listener" {
-  source                    = "./load_balancer/alb_listener"
-  alb_arn                   = module.alb.alb_arn
-  target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
-  target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
-  cert_validation_arn       = module.acm.cert_validation_arn
+  source                       = "./load_balancer/alb_listener"
+  alb_arn                      = module.alb.alb_arn
+  target_group_backend_arn     = module.alb_target_group.target_group_backend_arn
+  target_group_frontend_arn    = module.alb_target_group.target_group_frontend_arn
+  cert_validation_arn          = module.acm.cert_validation_arn
+  http_redicrect_listener_name = "http-to-https-redirect"
+  backend_listerner_4000_name  = "backend-listener-4000"
+  https_listener_443_name      = "https-listener-443"
 }
 
 module "alb_target_group" {
   source = "./load_balancer/alb_target_group"
   vpc_id = module.vpc.vpc_id
+  frontend_target_group_name = "frontend-target-group-name"
+  backend_target_group_name  = "backend-target-group-name"
 }
 
 # DNS
 module "route_53_zone" {
-  source = "./dns/route_53_zone"
+  source      = "./dns/route_53_zone"
   domain_name = var.domain_name
 }
 
