@@ -28,11 +28,6 @@ variable "placement_group_name" {
   type        = string
 }
 
-variable "resource_type" {
-  description = "The type of resource to create"
-  type        = string
-}
-
 variable "launch_template_name" {
   description = "The name of the launch template"
   type        = string

@@ -1,5 +1,5 @@
 resource "aws_sns_topic" "cpu_alarm_topic" {
-  name         = "cpu-alarm-topic-${var.prod-resource}"
+  name         = var.cpu_alarm_topic_name
   display_name = "CPU Alarm Topic"
 }
 
@@ -10,7 +10,7 @@ resource "aws_sns_topic_subscription" "cpu_alarm_email_subscription" {
 }
 
 resource "aws_sns_topic" "cpu_ok_topic" {
-  name = "cpu-ok-topic"
+  name = var.cpu_ok_topic_name
 }
 
 resource "aws_sns_topic_subscription" "cpu_ok_email_subscription" {
@@ -20,7 +20,7 @@ resource "aws_sns_topic_subscription" "cpu_ok_email_subscription" {
 }
 
 resource "aws_sns_topic" "cpu_insufficient_data_topic" {
-  name = "cpu-insufficient-data-topic-${var.prod-resource}"
+  name = var.cpu_insufficient_data_topic_name
 }
 
 resource "aws_sns_topic_subscription" "cpu_insufficient_data_email_subscription" {

@@ -22,8 +22,3 @@ variable "instance_eip_name" {
   description = "value of the dev instance tag name"
   type        = string
 }
-
-variable "resource_type" {
-  description = "value of the resource type"
-  type        = string
-}

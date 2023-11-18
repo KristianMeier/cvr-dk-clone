@@ -4,6 +4,6 @@ resource "aws_vpc" "vpc" {
   enable_dns_support   = true
 
   tags = {
-    Name = "kkm-terraform.dk"
+    Name = var.vpc_name
   }
 }

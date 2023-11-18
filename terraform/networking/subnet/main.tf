@@ -5,7 +5,7 @@ resource "aws_subnet" "public_subnet_1" {
   availability_zone       = "eu-north-1a"
 
   tags = {
-    Name = "public-subnet-1"
+    Name = var.public_subnet_1_name
   }
 }
 
@@ -16,6 +16,6 @@ resource "aws_subnet" "public_subnet_2" {
   availability_zone       = "eu-north-1b"
 
   tags = {
-    Name = "public-subnet-2"
+    Name = var.public_subnet_2_name
   }
 }

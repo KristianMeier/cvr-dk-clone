@@ -9,10 +9,6 @@ variable "lambda_role" {
   type        = string
 }
 
-variable "resource_type" {
-  description = "The type of resource to create"
-  type        = string
-}
 variable "lambda_function_name" {
   description = "The name of the lambda function"
   type        = string

@@ -31,7 +31,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "bucket_lifecycle" {
 }
 
 resource "aws_iam_policy" "s3_access_policy" {
-  name        = "S3AccessPolicy-${var.bucket_name}"
+  name        = "${var.s3_access_policy_name}-${var.bucket_name}"
   description = "Policy that grants read access to a specific S3 bucket"
   policy      = data.aws_iam_policy_document.s3_access_policy_doc.json
 }
@@ -61,7 +61,7 @@ resource "aws_cloudfront_distribution" "distribution" {
 
   origin {
     domain_name = aws_s3_bucket.bucket.bucket_domain_name
-    origin_id   = "S3Origin-${var.bucket_name}"
+    origin_id   = "${var.s3_origin_id}-${var.bucket_name}"
     s3_origin_config {
       origin_access_identity = aws_cloudfront_origin_access_identity.oai[0].cloudfront_access_identity_path
     }
@@ -70,7 +70,7 @@ resource "aws_cloudfront_distribution" "distribution" {
   default_cache_behavior {
     allowed_methods  = ["GET", "HEAD", "OPTIONS"]
     cached_methods   = ["GET", "HEAD", "OPTIONS"]
-    target_origin_id = "S3Origin-${var.bucket_name}"
+    target_origin_id = "${var.s3_origin_id}-${var.bucket_name}"
 
     forwarded_values {
       query_string = false
@@ -96,7 +96,7 @@ resource "aws_cloudfront_distribution" "distribution" {
   }
 
   tags = {
-    Name = "CFDistribution-${var.bucket_name}"
+    Name = "${var.cloudfront_distribution_name}-${var.bucket_name}"
   }
 }
 

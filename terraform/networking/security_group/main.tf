@@ -1,6 +1,6 @@
-resource "aws_security_group" "app_sg" {
-  name        = var.security_group_name
-  vpc_id      = var.vpc_id
+resource "aws_security_group" "sg" {
+  name   = var.security_group_name
+  vpc_id = var.vpc_id
 
   ingress {
     from_port   = 80
