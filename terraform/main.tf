@@ -82,11 +82,13 @@ module "api_gateway" {
   source            = "./networking/api_gateway"
   lambda_arn        = module.lambda.lambda_arn
   lambda_invoke_arn = module.lambda.lambda_invoke_arn
+  api_gateway_name  = "api-gateway-${var.prod_resource}"
 }
 
 module "internet_gateway" {
   source = "./networking/internet_gateway"
   vpc_id = module.vpc.vpc_id
+  internet_gateway_name = "igw-${var.shared_resource}"
 }
 
 module "vpc" {
@@ -98,12 +100,14 @@ module "route_table" {
   internet_gateway_id = module.internet_gateway.internet_gateway_id
   vpc_id              = module.vpc.vpc_id
   public_subnet_id    = module.subnet.public_subnet_id
+  route_table_name    = "route-table-${var.shared_resource}"
 
 }
 
 module "security_group" {
   source = "./networking/security_group"
   vpc_id = module.vpc.vpc_id
+  security_group_name = "security-group-${var.shared_resource}"
 }
 
 module "subnet" {
@@ -116,13 +120,13 @@ module "subnet" {
 
 module "cloudfront_bucket" {
   source            = "./storage/s3"
-  bucket_name       = "kkm-terraform-cloudfront-bucket"
+  bucket_name       = "cloudfront-bucket-${var.shared_resource}"
   create_cloudfront = true
 }
 
 module "logs_bucket" {
   source      = "./storage/s3"
-  bucket_name = "kkm-terraform-logs-bucket"
+  bucket_name = "logs-bucket-${var.prod_resource}"
 }
 
 
@@ -130,9 +134,9 @@ module "logs_bucket" {
 module "dynamo_db" {
   source                    = "./database/dynamo_db"
   dynamodb_table_name       = "cvr_table"
-  dynamodb_policy_name      = "dynamo-db-access-policy"
-  ec2_dynamodb_role_name    = "ec2-dynamodb-access-role"
-  ec2_dynamodb_profile_name = "ec2_dynamodb_profile"
+  dynamodb_policy_name      = "dynamo-db-access-policy-${var.shared_resource}"
+  ec2_dynamodb_role_name    = "ec2-dynamodb-access-role-${var.shared_resource}"
+  ec2_dynamodb_profile_name = "ec2-dynamodb-profile-${var.shared_resource}"
 }
 
 # Security
@@ -151,6 +155,9 @@ module "flow_logs" {
   source        = "./monitoring/flow_logs"
   s3_bucket_arn = module.logs_bucket.s3_bucket_arn
   vpc_id        = module.vpc.vpc_id
+  vpc_flow_logs_name = "vpc-flow-logs-${var.prod_resource}"
+  vpc_flow_logs_role_name = "vpc-flow-logs-role-${var.prod_resource}"
+  vpc_flow_logs_policy_name = "vpc-flow-logs-s3-access-policy-${var.prod_resource}"
 }
 
 module "cloudwatch" {
@@ -180,16 +187,16 @@ module "alb_listener" {
   target_group_backend_arn     = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn    = module.alb_target_group.target_group_frontend_arn
   cert_validation_arn          = module.acm.cert_validation_arn
-  http_redicrect_listener_name = "http-to-https-redirect"
-  backend_listerner_4000_name  = "backend-listener-4000"
-  https_listener_443_name      = "https-listener-443"
+  http_redicrect_listener_name = "http-to-https-redirect-listener-${var.prod_resource}"
+  backend_listerner_4000_name  = "backend-listener-4000-${var.prod_resource}"
+  https_listener_443_name      = "https-listener-443-${var.prod_resource}"
 }
 
 module "alb_target_group" {
   source = "./load_balancer/alb_target_group"
   vpc_id = module.vpc.vpc_id
-  frontend_target_group_name = "frontend-target-group-name"
-  backend_target_group_name  = "backend-target-group-name"
+  frontend_target_group_name = "frontend-target-group-name-${var.prod_resource}"
+  backend_target_group_name  = "backend-target-group-name-${var.prod_resource}"
 }
 
 # DNS

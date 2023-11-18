@@ -1,5 +1,5 @@
 resource "aws_api_gateway_rest_api" "api" {
-  name        = "api-endpoint-${var.shared_resource}"
+  name        = var.api_gateway_name
   description = "API for fetching cvr.dk title"
 }
 

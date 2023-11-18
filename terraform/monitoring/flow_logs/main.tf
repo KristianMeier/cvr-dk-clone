@@ -1,10 +1,10 @@
 resource "aws_iam_role" "vpc_flow_logs_role" {
-  name               = "VPCFlowLogsRole"
+  name               = var.vpc_flow_logs_role_name
   assume_role_policy = data.aws_iam_policy_document.vpc_flow_logs_service_assume_role_policy_doc.json
 }
 
 resource "aws_iam_policy" "vpc_flow_logs_policy" {
-  name   = "VPCFlowLogs_S3AccessPolicy"
+  name   = var.vpc_flow_logs_policy_name
   policy = data.aws_iam_policy_document.vpc_flow_logs_s3_access_policy_doc.json
 }
 
@@ -22,6 +22,6 @@ resource "aws_flow_log" "vpc_all_traffic_flow_log" {
   depends_on = [aws_iam_role_policy_attachment.vpc_flow_logs_policy_attach]
 
   tags = {
-    Name = "VPCFlowLogs-${var.prod_resource}"
+    Name = var.vpc_flow_logs_name
   }
 }
