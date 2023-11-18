@@ -33,18 +33,9 @@ variable "resource_type" {
   type        = string
 }
 
-variable "instance_type" {
-  description = "The type of EC2 instance to launch"
-  type        = string
-  default     = "t3.micro"
-}
-
 variable "launch_template_name" {
   description = "The name of the launch template"
   type        = string
 }
-variable "launch_template_ami_id" {
-  description = "AMI with amazon linux 2"
-  type        = string
-}
+
 

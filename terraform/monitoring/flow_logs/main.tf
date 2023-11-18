@@ -22,6 +22,6 @@ resource "aws_flow_log" "vpc_all_traffic_flow_log" {
   depends_on = [aws_iam_role_policy_attachment.vpc_flow_logs_policy_attach]
 
   tags = {
-    Name = "${var.env_name}-VPCFlowLogs"
+    Name = "VPCFlowLogs-${var.prod_resource}"
   }
 }

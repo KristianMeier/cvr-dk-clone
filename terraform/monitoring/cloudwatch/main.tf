@@ -1,5 +1,5 @@
 resource "aws_cloudwatch_metric_alarm" "cpu_high" {
-  alarm_name          = "cpu-usage-high"
+  alarm_name          = var.asg_high_cpu_alarm_name
   comparison_operator = "GreaterThanThreshold"
   evaluation_periods  = "2"
   metric_name         = "CPUUtilization"
@@ -18,7 +18,7 @@ resource "aws_cloudwatch_metric_alarm" "cpu_high" {
   insufficient_data_actions = [var.sns_insufficient_data_arn]
 }
 resource "aws_cloudwatch_metric_alarm" "cpu_low" {
-  alarm_name          = "${var.env_name}-cpu-usage-low"
+  alarm_name          =  var.asg_low_cpu_alarm_name
   comparison_operator = "LessThanThreshold"
   evaluation_periods  = "2"
   metric_name         = "CPUUtilization"

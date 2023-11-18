@@ -28,8 +28,13 @@ variable "asg_scale_down_policy_arn" {
   type        = string
 }
 
-variable "asg_high_cpu" {
+variable "asg_high_cpu_alarm_name" {
   description = "value of the asg high cpu"
+  type        = string
+}
+
+variable "asg_low_cpu_alarm_name" {
+  description = "value of the asg low cpu"
   type        = string
 }
 

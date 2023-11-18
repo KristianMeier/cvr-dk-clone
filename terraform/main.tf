@@ -57,8 +57,7 @@ module "launch_template" {
   gateway_api_url           = module.api_gateway.api_gateway_url
   resource_type             = var.shared_resource
   placement_group_name      = module.placement_group.spread_placement_group_name
-  launch_template_ami_id    = var.launch_template_ami_id
-  launch_template_name      = var.launch_template_name
+  launch_template_name      = "launch-template-${var.shared_resource}"
 }
 
 module "asg" {
@@ -117,13 +116,13 @@ module "subnet" {
 
 module "cloudfront_bucket" {
   source            = "./storage/s3"
-  bucket_name       = var.cloudfront_bucket_name
+  bucket_name       = "kkm-terraform-cloudfront-bucket"
   create_cloudfront = true
 }
 
 module "logs_bucket" {
   source      = "./storage/s3"
-  bucket_name = var.flow_logs_bucket
+  bucket_name = "kkm-terraform-logs-bucket"
 }
 
 
@@ -162,7 +161,8 @@ module "cloudwatch" {
   asg_name                  = module.asg.asg_name
   asg_scale_up_policy_arn   = module.asg.asg_scale_up_policy_arn
   asg_scale_down_policy_arn = module.asg.asg_scale_down_policy_arn
-  resource_type             = var.prod_resource
+asg_high_cpu_alarm_name = "cpu-usage-high-${var.prod_resource}"
+asg_low_cpu_alarm_name =  "cpu-usage-low-${var.prod_resource}"
 }
 # Load balancers
 

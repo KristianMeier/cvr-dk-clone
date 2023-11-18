@@ -1,6 +1,6 @@
 resource "aws_launch_template" "lt" {
-  image_id               = var.launch_template_ami_id
-  instance_type          = var.instance_type
+  image_id               = "ami-0b04706355ee837b1" # Linux 2 AMI
+  instance_type          = "t3.micro"
   key_name               = var.key_pair_name
   vpc_security_group_ids = [var.security_group_id]
   user_data              = base64encode(local.user_data_app)
