@@ -20,6 +20,6 @@ data "aws_iam_policy_document" "dynamodb_policy_doc" {
       "dynamodb:DeleteItem",
     ]
     effect    = "Allow"
-    resources = [for table_name in var.dynamodb_table_names : "arn:aws:dynamodb:*:*:table/${table_name}"]
+    resources = ["arn:aws:dynamodb:*:*:table/${aws_dynamodb_table.my_table.name}"]
   }
 }
