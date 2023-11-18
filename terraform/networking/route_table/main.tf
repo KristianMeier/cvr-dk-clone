@@ -14,6 +14,6 @@ resource "aws_route" "default_route" {
 
 
 resource "aws_route_table_association" "public_assoc" {
-  subnet_id      = var.public_subnet_id
+  subnet_id      = var.public_subnet_1_id
   route_table_id = aws_route_table.public_rt.id
 }

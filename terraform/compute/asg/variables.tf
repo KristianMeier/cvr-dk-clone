@@ -1,4 +1,4 @@
-variable "public_subnet_id" {
+variable "public_subnet_1_id" {
   description = "value of the public subnet id"
   type        = string
 }

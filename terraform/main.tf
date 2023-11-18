@@ -33,7 +33,7 @@ provider "aws" {
 module "ec2" {
   source             = "./compute/ec2"
   launch_template_id = module.launch_template.launch_template_id
-  public_subnet_id   = module.subnet.public_subnet_id
+  public_subnet_1_id   = module.subnet.public_subnet_1_id
   security_group_id  = module.security_group.security_group_id
   resource_type      = var.dev_resource
   instance_name      = "instance-${var.dev_resource}"
@@ -62,7 +62,7 @@ module "launch_template" {
 
 module "asg" {
   source                    = "./compute/asg"
-  public_subnet_id          = module.subnet.public_subnet_id
+  public_subnet_1_id          = module.subnet.public_subnet_1_id
   public_subnet_2_id        = module.subnet.public_subnet_2_id
   target_group_backend_arn  = module.alb_target_group.target_group_backend_arn
   target_group_frontend_arn = module.alb_target_group.target_group_frontend_arn
@@ -99,7 +99,7 @@ module "route_table" {
   source              = "./networking/route_table"
   internet_gateway_id = module.internet_gateway.internet_gateway_id
   vpc_id              = module.vpc.vpc_id
-  public_subnet_id    = module.subnet.public_subnet_id
+  public_subnet_1_id    = module.subnet.public_subnet_1_id
   route_table_name    = "route-table-${var.shared_resource}"
 
 }
@@ -176,7 +176,7 @@ asg_low_cpu_alarm_name =  "cpu-usage-low-${var.prod_resource}"
 module "alb" {
   source             = "./load_balancer/alb"
   security_group_id  = module.security_group.security_group_id
-  public_subnet_id   = module.subnet.public_subnet_id
+  public_subnet_1_id   = module.subnet.public_subnet_1_id
   public_subnet_2_id = module.subnet.public_subnet_2_id
   alb_name           = "alb-${var.prod_resource}"
 }

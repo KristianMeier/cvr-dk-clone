@@ -1,5 +1,5 @@
 resource "aws_instance" "dev_instance" {
-  subnet_id              = var.public_subnet_id
+  subnet_id              = var.public_subnet_1_id
   vpc_security_group_ids = [var.security_group_id]
 
   launch_template {

@@ -18,7 +18,7 @@ resource "aws_autoscaling_group" "asg" {
   desired_capacity    = 1
   min_size            = 1
   max_size            = 2
-  vpc_zone_identifier = [var.public_subnet_id, var.public_subnet_2_id]
+  vpc_zone_identifier = [var.public_subnet_1_id, var.public_subnet_2_id]
   target_group_arns   = [var.target_group_backend_arn, var.target_group_frontend_arn]
 
   health_check_type         = "ELB"
