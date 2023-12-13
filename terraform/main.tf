@@ -76,25 +76,15 @@ module "launch_template" {
   source                    = "./compute/launch_template"
   key_pair_name             = module.key_pair.key_pair_name
   security_group_id         = module.security_group.security_group_id
-  iam_instance_profile_name = module.dynamodb.dynamodb_iam_instance_profile_name
   cloudfront_domain_name    = module.cloudfront_bucket.cloudfront_domain_name
   gateway_api_url           = module.api_gateway.api_gateway_url
   placement_group_name      = module.placement_group.spread_placement_group_name
-  launch_template_name      = "launch-template-${var.shared_resource}"
+  launch_template_name      = "launch-template-s-${var.shared_resource}"
 }
 
 module "placement_group" {
   source               = "./compute/placement_group"
   placement_group_name = "placement-group-${var.shared_resource}"
-}
-
-# Databases (only read)
-module "dynamodb" {
-  source                    = "./database/dynamodb"
-  dynamodb_table_name       = "dynamodb-table-${var.shared_resource}"
-  dynamodb_policy_name      = "dynamo-db-access-policy-${var.shared_resource}"
-  ec2_dynamodb_role_name    = "ec2-dynamodb-access-role-${var.shared_resource}"
-  ec2_dynamodb_profile_name = "ec2-dynamodb-profile-${var.shared_resource}"
 }
 
 # Storage

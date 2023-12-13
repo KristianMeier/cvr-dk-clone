@@ -1,23 +1,26 @@
-### 1. Install
+## Published version (via AWS)
 
-- `npm i` (in ./frontend)
-- `npm i` (in ./api)
+## Run app
 
-### 2. Run in Docker
+1. Install and open Docker
+2. In root directory run `docker-compose up`
+3. In your browser open `localhost` or `localhost:80`
 
-See Section 3 for explanation for this command:
+## Project Scope
 
-`LAMBDA_ENDPOINT=https://sqean3mfr7.execute-api.eu-north-1.amazonaws.com/dev/ CLOUDFRONT_ENDPOINT=d3b56yv83obhg9.cloudfront.net docker-compose up`
+I built some of the pages/features from a site i use everyday: `https://cvr.dk`. The project is built the technologies, that I should be familiar with for my internship to work on `https://www.billy.dk` starting ` 1st of January 2023``. Please refere to the folder /src/Mocks for the pages i have mocked `.
 
-### 3. User_data
+## What do I want to practice in this project?
 
-There are two values injected from terraform code to the `user_data` when it's provisioned. For that reason, when running it locally with `docker-compose`, it is necessary to add these manually, se seciton 2: `Run in Docker`.
+- `Darkmode build from scratch`
+- `Basic React and ES6 Syntax`
+- `Basic SCSS (Variables and Mixins)`
+- `Responsive design with Flexbox`
+- `Authentication and Protected content.`
 
-### Terraform naming and structure
+## What did I **Not** intent to pratice in this project?
 
-- Module settings and kept in the resource. F.eks. `validation_method = "DNS"` is not made into `validation_method = local.validation_method`. This is done for greater readability. This could change if project gets bigger. F.eks. getting moved to locals or variables.
-- Naming of module is made to input variables
-- Naming of resources have a `dev-resource`, `shared-resource` or `prod-resource` behind the name.
-- Shared-resources are resources used both in `dev` and in `prod`. This is f.eks. `networking`
-- Shared resources are in `main.tf`. Dev-only-resources are in `dev.tf` and prod-only-resources are en `prod.tf`. There is a TODO and refactoring into `./environments/development/main.tf` and `./environments/development/main.tf`
-- Secrets are saved in `Systems Manager - Parameter Store`.
+- `Modern styling.`
+- `Backend technologies`
+- `Grid (not used in www.billy.dk)`
+- `Testing (not used in billy.dk)`
