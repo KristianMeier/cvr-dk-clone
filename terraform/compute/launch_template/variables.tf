@@ -8,6 +8,11 @@ variable "security_group_id" {
   type        = string
 }
 
+variable "iam_instance_profile_name" {
+  description = "The IAM instance profile name to use for the EC2 instances"
+  type        = string
+}
+
 variable "cloudfront_domain_name" {
   description = "The domain name of the CloudFront distribution"
   type        = string

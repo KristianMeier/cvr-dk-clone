@@ -4,6 +4,7 @@ import { SignInPage } from '../Pages/SignInPage/SignInPage'
 import { NoAccess } from '../Pages/NoAccess/NoAccess'
 import { Company } from '../Pages/Company/Company'
 import { UserHint } from '../Pages/UserHint/UserHint'
+import { About } from '../Pages/About/About'
 import { NoRoute } from '../Pages/NoRoute/NoRoute'
 import { Virkopedia } from '../Pages/Virkopedia/Virkopedia'
 
@@ -36,6 +37,10 @@ export const routing = {
   userhint: {
     path: '/userhint',
     element: <UserHint />,
+  },
+  about: {
+    path: '/about',
+    element: <About />,
   },
   noroute: {
     path: '/:routeParams',

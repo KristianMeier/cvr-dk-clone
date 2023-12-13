@@ -9,6 +9,10 @@ resource "aws_launch_template" "lt" {
     group_name = var.placement_group_name
   }
 
+  iam_instance_profile {
+    name = var.iam_instance_profile_name
+  }
+
   tag_specifications {
     resource_type = "instance"
 

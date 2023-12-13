@@ -15,6 +15,10 @@ export const staticData = {
         text: 'My Account',
         link: routing.myaccount.path,
       },
+      {
+        text: 'About',
+        link: routing.about.path,
+      },
     ],
   },
   footerData: {

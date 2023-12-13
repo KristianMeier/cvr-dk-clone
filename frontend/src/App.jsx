@@ -16,6 +16,10 @@ export const App = () => (
           element={routing.virkopedia.element}
         />
         <Route
+          path={routing.about.path}
+          element={routing.about.element}
+        />
+        <Route
           path={routing.signinpage.path}
           element={routing.signinpage.element}
         />
